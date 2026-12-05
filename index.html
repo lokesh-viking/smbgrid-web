@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmbGrid | IT Infrastructure Solutions for Indian SMBs</title>
+  <meta name="description" content="Your website, business email, and office network—unified, secure, and always on. Remote-first IT infrastructure and managed support for Indian SMBs." />
+  <meta name="theme-color" content="#0F172A" />
+
+  <!-- Inline SVG Favicon matching Connective Grid Logo -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23F8FAFC' stroke='%23CBD5E1' stroke-width='3'/%3E%3Cline x1='18' y1='18' x2='46' y2='18' stroke='%23CBD5E1' stroke-width='2.5'/%3E%3Cline x1='18' y1='32' x2='46' y2='32' stroke='%23CBD5E1' stroke-width='2.5'/%3E%3Cline x1='18' y1='46' x2='46' y2='46' stroke='%23CBD5E1' stroke-width='2.5'/%3E%3Cline x1='18' y1='18' x2='18' y2='46' stroke='%23CBD5E1' stroke-width='2.5'/%3E%3Cline x1='32' y1='18' x2='32' y2='46' stroke='%23CBD5E1' stroke-width='2.5'/%3E%3Cline x1='46' y1='18' x2='46' y2='46' stroke='%23CBD5E1' stroke-width='2.5'/%3E%3Ccircle cx='18' cy='18' r='4.5' fill='%231E4976'/%3E%3Ccircle cx='32' cy='18' r='4.5' fill='%231E4976'/%3E%3Ccircle cx='46' cy='18' r='4.5' fill='%231E4976'/%3E%3Ccircle cx='18' cy='32' r='4.5' fill='%231E4976'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%2334D399'/%3E%3Ccircle cx='46' cy='32' r='4.5' fill='%231E4976'/%3E%3Ccircle cx='18' cy='46' r='4.5' fill='%231E4976'/%3E%3Ccircle cx='32' cy='46' r='4.5' fill='%231E4976'/%3E%3Ccircle cx='46' cy='46' r='4.5' fill='%231E4976'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS via CDN for zero-build-step Cloudflare Pages deployment -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Inter', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#163A5F',
+              blue: '#1E4976',
+              mint: '#34D399',
+              slate: '#64748B',
+              surface: '#F5F7FA'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .apple-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 4px 24px -4px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .apple-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.09);
+    }
+  </style>
+</head>
+<body class="bg-brand-surface text-slate-900 antialiased selection:bg-brand-blue selection:text-white">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Connective Grid Brand Lockup -->
+      <a href="#" class="flex items-center gap-3 group" aria-label="SmbGrid Home">
+        <svg class="w-10 h-10 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2.5"/>
+          <line x1="18" y1="18" x2="46" y2="18" stroke="#CBD5E1" stroke-width="2.2"/>
+          <line x1="18" y1="32" x2="46" y2="32" stroke="#CBD5E1" stroke-width="2.2"/>
+          <line x1="18" y1="46" x2="46" y2="46" stroke="#CBD5E1" stroke-width="2.2"/>
+          <line x1="18" y1="18" x2="18" y2="46" stroke="#CBD5E1" stroke-width="2.2"/>
+          <line x1="32" y1="18" x2="32" y2="46" stroke="#CBD5E1" stroke-width="2.2"/>
+          <line x1="46" y1="18" x2="46" y2="46" stroke="#CBD5E1" stroke-width="2.2"/>
+          <circle cx="18" cy="18" r="4.2" fill="#1E4976"/>
+          <circle cx="32" cy="18" r="4.2" fill="#1E4976"/>
+          <circle cx="46" cy="18" r="4.2" fill="#1E4976"/>
+          <circle cx="18" cy="32" r="4.2" fill="#1E4976"/>
+          <circle cx="32" cy="32" r="5" fill="#34D399"/>
+          <circle cx="46" cy="32" r="4.2" fill="#1E4976"/>
+          <circle cx="18" cy="46" r="4.2" fill="#1E4976"/>
+          <circle cx="32" cy="46" r="4.2" fill="#1E4976"/>
+          <circle cx="46" cy="46" r="4.2" fill="#1E4976"/>
+        </svg>
+        <div class="leading-tight">
+          <span class="block text-xl font-semibold tracking-tight text-brand-navy">SmbGrid</span>
+          <span class="block text-[10px] font-medium tracking-wider uppercase text-slate-500">IT Infrastructure Solutions</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#solutions" class="hover:text-brand-navy transition-colors">Solutions</a>
+        <a href="#calculator" class="hover:text-brand-navy transition-colors">Cost Calculator</a>
+        <a href="#packages" class="hover:text-brand-navy transition-colors">Packages</a>
+        <a href="#ios-app" class="hover:text-brand-navy transition-colors">iOS Diagnostic App</a>
+      </nav>
+
+      <!-- Header CTA -->
+      <div class="flex items-center gap-3">
+        <a href="#audit-form" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-brand-navy text-white hover:bg-brand-blue transition-colors shadow-sm">
+          Free DNS &amp; Email Audit
+        </a>
+        <!-- Replace 91XXXXXXXXXX with your WhatsApp Business number -->
+        <a href="https://wa.me/919000000000?text=Hi%20SmbGrid%2C%20I%20would%20like%20help%20with%20our%20office%20IT%20infrastructure." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shadow-sm">
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section featuring Connective Grid Emblem & Core Quote -->
+  <section class="relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-28 bg-gradient-to-b from-white via-slate-50/70 to-brand-surface">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+
+      <!-- Centered Apple-Style Brand Emblem -->
+      <div class="inline-flex flex-col items-center mb-8">
+        <div class="p-3 rounded-3xl bg-white shadow-lg shadow-slate-200/70 border border-slate-200/80 mb-4">
+          <svg class="w-20 h-20 sm:w-24 sm:h-24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SmbGrid Connective Grid Logo">
+            <rect x="4" y="4" width="56" height="56" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="18" y1="18" x2="46" y2="18" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="18" y1="32" x2="46" y2="32" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="18" y1="46" x2="46" y2="46" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="18" y1="18" x2="18" y2="46" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="32" y1="18" x2="32" y2="46" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="46" y1="18" x2="46" y2="46" stroke="#CBD5E1" stroke-width="2"/>
+            <circle cx="18" cy="18" r="4.2" fill="#1E4976"/>
+            <circle cx="32" cy="18" r="4.2" fill="#1E4976"/>
+            <circle cx="46" cy="18" r="4.2" fill="#1E4976"/>
+            <circle cx="18" cy="32" r="4.2" fill="#1E4976"/>
+            <circle cx="32" cy="32" r="5" fill="#34D399"/>
+            <circle cx="46" cy="32" r="4.2" fill="#1E4976"/>
+            <circle cx="18" cy="46" r="4.2" fill="#1E4976"/>
+            <circle cx="32" cy="46" r="4.2" fill="#1E4976"/>
+            <circle cx="46" cy="46" r="4.2" fill="#1E4976"/>
+          </svg>
+        </div>
+        <div class="text-3xl sm:text-4xl font-semibold tracking-tight text-brand-navy">SmbGrid</div>
+        <div class="text-xs sm:text-sm font-medium tracking-widest uppercase text-slate-500 mt-1">IT Infrastructure Solutions</div>
+      </div>
+
+      <!-- User's Selected Core Headline Quote -->
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 max-w-4xl mx-auto leading-[1.15]">
+        Your website, business email, and office network—<span class="text-brand-blue">unified, secure, and always on.</span>
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        Remote-first IT infrastructure for growing Indian SMBs. We deploy fast <code class="text-brand-navy font-semibold">.in</code> websites, spam-proof Zoho &amp; Google business email, and license-free office Wi-Fi—with 95% of daily issues resolved remotely.
+      </p>
+
+      <!-- Primary Action Buttons -->
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a href="#audit-form" class="w-full sm:w-auto px-7 py-3.5 rounded-full text-base font-semibold bg-brand-navy text-white hover:bg-brand-blue transition-all shadow-md shadow-brand-navy/15">
+          Get a Free Domain &amp; Email Audit
+        </a>
+        <a href="https://wa.me/919000000000?text=Hi%20SmbGrid%2C%20I%20want%20a%20quote%20for%20Website%2C%20Email%20%26%20Office%20Network%20setup." target="_blank" rel="noopener" class="w-full sm:w-auto px-7 py-3.5 rounded-full text-base font-semibold bg-white text-slate-800 border border-slate-300 hover:border-slate-400 transition-all">
+          Chat on WhatsApp &rarr;
+        </a>
+      </div>
+
+      <!-- Trust Strip -->
+      <div class="mt-12 pt-8 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto text-xs sm:text-sm text-slate-600">
+        <div class="font-medium"><span class="text-emerald-600 font-bold">&#10003;</span> 95% Remote Resolution</div>
+        <div class="font-medium"><span class="text-emerald-600 font-bold">&#10003;</span> Zero Controller License Fees</div>
+        <div class="font-medium"><span class="text-emerald-600 font-bold">&#10003;</span> SPF / DKIM / DMARC Secured</div>
+        <div class="font-medium"><span class="text-emerald-600 font-bold">&#10003;</span> Transparent INR Billing</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Core SMB Daily Struggle & Remote Resolution Pillars -->
+  <section id="solutions" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-xs font-semibold uppercase tracking-widest text-brand-blue">Complete SMB Stack</span>
+      <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-slate-900">Every Daily Office IT Bottleneck, Solved Remotely</h2>
+      <p class="mt-3 text-slate-600 text-sm sm:text-base">No waiting days for an on-site technician. We standardize, secure, and remotely manage the five systems your team relies on every hour.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Pillar 1 -->
+      <div class="apple-card rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-lg mb-4">01</div>
+        <h3 class="text-lg font-bold text-slate-900">Domain, Website &amp; DNS</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Clean <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">.in</code> registration, NIXI e-KYC compliance, Cloudflare CDN with automated SSL, and fast mobile-ready websites whose lead forms never silently drop inquiries.</p>
+      </div>
+
+      <!-- Pillar 2 -->
+      <div class="apple-card rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-lg mb-4">02</div>
+        <h3 class="text-lg font-bold text-slate-900">Business Email &amp; Security</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Zoho Workplace, Google Workspace, and Microsoft 365 setup with strict SPF, DKIM, and DMARC policies—so client invoices hit the primary inbox, never Spam.</p>
+      </div>
+
+      <!-- Pillar 3 -->
+      <div class="apple-card rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-lg mb-4">03</div>
+        <h3 class="text-lg font-bold text-slate-900">Printers &amp; Scanners</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Eliminate "Printer Offline" errors with static DHCP IP bindings, remote Windows Print Spooler recovery, Scan-to-Folder permissions, and GST thermal label alignment.</p>
+      </div>
+
+      <!-- Pillar 4 -->
+      <div class="apple-card rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-bold text-lg mb-4">04</div>
+        <h3 class="text-lg font-bold text-slate-900">Windows &amp; macOS Endpoints</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Remote cleanup for full <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">C:</code> drives, sluggish startup times, TallyPrime &amp; GST DSC token driver errors, and paused OneDrive / Google Drive cloud syncs.</p>
+      </div>
+
+      <!-- Pillar 5 -->
+      <div class="apple-card rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-lg mb-4">05</div>
+        <h3 class="text-lg font-bold text-slate-900">Office Wi-Fi &amp; Network</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">TP-Link Omada &amp; Ubiquiti UniFi architectures with zero annual license fees, isolated Guest vs. Staff VLANs, QoS bandwidth prioritization, and dual-ISP failover.</p>
+      </div>
+
+      <!-- iOS App Card -->
+      <div id="ios-app" class="rounded-2xl p-6 bg-brand-navy text-white shadow-lg flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-400/20 text-emerald-300 mb-3">iOS Diagnostic Companion</span>
+          <h3 class="text-lg font-bold">SmbGrid for iPhone</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">Run 10-second on-device MX/SPF/DMARC email audits, scan local office printers via Bonjour, and raise remote support tickets with live network telemetry attached.</p>
+        </div>
+        <a href="#audit-form" class="mt-5 inline-flex items-center text-sm font-semibold text-emerald-300 hover:text-emerald-200">
+          Request Early TestFlight Access &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive SMB Email & License Savings Calculator -->
+  <section id="calculator" class="py-16 bg-white border-y border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <span class="text-xs font-semibold uppercase tracking-widest text-brand-blue">Interactive Estimator</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">Compare Annual Business Email Costs (INR)</h2>
+        <p class="mt-2 text-sm text-slate-600">Slide your team size to see annual license totals (including 18% GST) across India's top suites.</p>
+      </div>
+
+      <div class="apple-card rounded-3xl p-6 sm:p-8 bg-slate-50/70">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <label for="seatSlider" class="text-base font-semibold text-slate-800">
+            Team Size: <span id="seatCount" class="text-2xl font-bold text-brand-blue ml-1">10</span> <span class="text-sm font-normal text-slate-500">employees</span>
+          </label>
+          <input id="seatSlider" type="range" min="3" max="100" value="10" class="w-full sm:w-72 accent-brand-navy cursor-pointer" />
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-5 border-2 border-emerald-500 relative">
+            <span class="absolute -top-2.5 right-4 bg-emerald-600 text-white text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">Best Value</span>
+            <div class="text-sm font-semibold text-slate-500">Zoho Workplace Standard</div>
+            <div id="zohoTotal" class="mt-2 text-2xl font-bold text-slate-900">&#8377;14,018<span class="text-xs font-normal text-slate-500">/yr</span></div>
+            <p class="mt-1 text-xs text-slate-500">&#8377;99/user/mo + 18% GST &bull; India Data Center</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200">
+            <div class="text-sm font-semibold text-slate-500">Microsoft 365 Business Basic</div>
+            <div id="msTotal" class="mt-2 text-2xl font-bold text-slate-900">&#8377;24,072<span class="text-xs font-normal text-slate-500">/yr</span></div>
+            <p class="mt-1 text-xs text-slate-500">&#8377;170/user/mo + 18% GST &bull; Web Office + Teams</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200">
+            <div class="text-sm font-semibold text-slate-500">Google Workspace Starter</div>
+            <div id="googleTotal" class="mt-2 text-2xl font-bold text-slate-900">&#8377;38,232<span class="text-xs font-normal text-slate-500">/yr</span></div>
+            <p class="mt-1 text-xs text-slate-500">&#8377;270/user/mo + 18% GST &bull; Gmail + Meet + Drive</p>
+          </div>
+        </div>
+        <p id="savingsNote" class="mt-4 text-xs text-center text-emerald-700 font-medium">
+          Choosing Zoho Workplace Standard saves your 10-person team &#8377;24,214/year compared to Google Workspace Starter.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fixed-Scope Service Packages -->
+  <section id="packages" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-xs font-semibold uppercase tracking-widest text-brand-blue">Fixed-Scope Deployments</span>
+      <h2 class="mt-2 text-2xl sm:text-4xl font-bold text-slate-900">Clear Packages. Zero Hidden Retainers.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Package 1 -->
+      <div class="apple-card rounded-3xl p-7 flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Starter Digital Launch</h3>
+          <p class="text-xs text-slate-500 mt-1">For newly incorporated startups &amp; clinics</p>
+          <div class="mt-4 text-3xl font-bold text-brand-navy">&#8377;4,999 <span class="text-xs font-normal text-slate-500">one-time</span></div>
+          <ul class="mt-6 space-y-2.5 text-sm text-slate-600">
+            <li>&#10003; <code class="text-xs">.in</code> domain &amp; NIXI e-KYC setup</li>
+            <li>&#10003; Fast 5-page responsive website + SSL</li>
+            <li>&#10003; Custom domain email (up to 5 users)</li>
+            <li>&#10003; Google Business Profile verification</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/919000000000?text=Hi%20SmbGrid%2C%20I%20am%20interested%20in%20the%20Starter%20Digital%20Launch%20package." target="_blank" rel="noopener" class="mt-8 block text-center py-3 rounded-xl font-semibold text-sm bg-slate-100 text-brand-navy hover:bg-slate-200 transition-colors">
+          Book Starter Setup
+        </a>
+      </div>
+
+      <!-- Package 2 -->
+      <div class="apple-card rounded-3xl p-7 border-2 border-brand-navy flex flex-col justify-between relative">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-navy text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Most Popular</span>
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Growth Email &amp; Remote IT</h3>
+          <p class="text-xs text-slate-500 mt-1">For 5–50 seat offices needing zero downtime</p>
+          <div class="mt-4 text-3xl font-bold text-brand-navy">&#8377;9,999 <span class="text-xs font-normal text-slate-500">setup + optional AMC</span></div>
+          <ul class="mt-6 space-y-2.5 text-sm text-slate-600">
+            <li>&#10003; Zoho / Google Workspace migration</li>
+            <li>&#10003; Full SPF, DKIM &amp; DMARC spam protection</li>
+            <li>&#10003; Network printer &amp; scanner static setup</li>
+            <li>&#10003; Remote OS, Tally &amp; cloud sync tune-up</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/919000000000?text=Hi%20SmbGrid%2C%20I%20want%20pricing%20for%20Growth%20Email%20%26%20Remote%20IT." target="_blank" rel="noopener" class="mt-8 block text-center py-3 rounded-xl font-semibold text-sm bg-brand-navy text-white hover:bg-brand-blue transition-colors">
+          Book Growth Setup
+        </a>
+      </div>
+
+      <!-- Package 3 -->
+      <div class="apple-card rounded-3xl p-7 flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Turnkey Office Network</h3>
+          <p class="text-xs text-slate-500 mt-1">For multi-room offices, warehouses &amp; retail</p>
+          <div class="mt-4 text-3xl font-bold text-brand-navy">Custom <span class="text-xs font-normal text-slate-500">site-scoped</span></div>
+          <ul class="mt-6 space-y-2.5 text-sm text-slate-600">
+            <li>&#10003; TP-Link Omada or Ubiquiti UniFi design</li>
+            <li>&#10003; Isolated Guest, Staff &amp; CCTV VLANs</li>
+            <li>&#10003; Dual-ISP automatic failover &amp; QoS</li>
+            <li>&#10003; Cloudflare Zero Trust DNS filtering</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/919000000000?text=Hi%20SmbGrid%2C%20we%20need%20an%20Office%20Wi-Fi%20and%20Network%20setup%20quote." target="_blank" rel="noopener" class="mt-8 block text-center py-3 rounded-xl font-semibold text-sm bg-slate-100 text-brand-navy hover:bg-slate-200 transition-colors">
+          Request Network Quote
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Audit Lead Capture Form (Web3Forms Free + built-in hCaptcha) -->
+  <section id="audit-form" class="py-16 bg-brand-navy text-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <span class="text-xs font-semibold uppercase tracking-widest text-emerald-300">Zero-Obligation Health Check</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold">Request a Free 1-Page Domain, Email &amp; IT Audit</h2>
+        <p class="mt-2 text-sm text-slate-300">Share your company domain and primary IT bottleneck—we will send your SPF/DMARC security scorecard and fix plan within 4 business hours.</p>
+      </div>
+
+      <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY from web3forms.com (Free: 250 submissions/mo) -->
+      <form action="https://api.web3forms.com/submit" method="POST" class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+        <input type="hidden" name="subject" value="New SMB IT Audit Request — smbgrid.in" />
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Your Name *</label>
+            <input type="text" name="name" required placeholder="e.g. Rajesh Sharma" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-blue focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">WhatsApp / Phone *</label>
+            <input type="tel" name="phone" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-blue focus:outline-none text-sm" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Work Email *</label>
+            <input type="email" name="email" required placeholder="rajesh@yourcompany.in" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-blue focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Company Domain (Optional)</label>
+            <input type="text" name="domain" placeholder="yourcompany.in" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-blue focus:outline-none text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">What does your team need help with?</label>
+          <select name="issue_area" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-blue focus:outline-none text-sm bg-white">
+            <option value="Website & Domain Setup">Website, .in Domain &amp; DNS Setup</option>
+            <option value="Business Email & Spam Fix">Business Email Migration &amp; SPF/DMARC Fix</option>
+            <option value="Printer & Scanner Setup">Office Printer &amp; Scanner Troubleshooting</option>
+            <option value="Windows / macOS & Tally Support">Windows / macOS Performance &amp; Tally Support</option>
+            <option value="Office Wi-Fi & Network">Office Wi-Fi, VLANs &amp; ISP Failover</option>
+          </select>
+        </div>
+
+        <div class="flex items-start gap-2.5 text-xs text-slate-600">
+          <input id="consent" type="checkbox" name="whatsapp_consent" required class="mt-0.5 rounded border-slate-300 text-brand-navy focus:ring-brand-blue" />
+          <label for="consent">I agree to receive my audit report and follow-up via email or WhatsApp from SmbGrid.</label>
+        </div>
+
+        <!-- Web3Forms Built-in Free hCaptcha -->
+        <div class="h-captcha" data-captcha="true"></div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl font-semibold text-white bg-brand-navy hover:bg-brand-blue transition-colors shadow-md">
+          Send My Free Audit Request
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer with Logo, Quote & App Store Legal Routes -->
+  <footer class="bg-slate-950 text-slate-400 py-12 text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div>
+        <div class="flex items-center gap-3">
+          <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="56" height="56" rx="14" fill="#0F172A" stroke="#334155" stroke-width="2.5"/>
+            <line x1="18" y1="18" x2="46" y2="18" stroke="#334155" stroke-width="2"/>
+            <line x1="18" y1="32" x2="46" y2="32" stroke="#334155" stroke-width="2"/>
+            <line x1="18" y1="46" x2="46" y2="46" stroke="#334155" stroke-width="2"/>
+            <line x1="18" y1="18" x2="18" y2="46" stroke="#334155" stroke-width="2"/>
+            <line x1="32" y1="18" x2="32" y2="46" stroke="#334155" stroke-width="2"/>
+            <line x1="46" y1="18" x2="46" y2="46" stroke="#334155" stroke-width="2"/>
+            <circle cx="18" cy="18" r="4" fill="#FFFFFF"/>
+            <circle cx="32" cy="18" r="4" fill="#FFFFFF"/>
+            <circle cx="46" cy="18" r="4" fill="#FFFFFF"/>
+            <circle cx="18" cy="32" r="4" fill="#FFFFFF"/>
+            <circle cx="32" cy="32" r="5" fill="#34D399"/>
+            <circle cx="46" cy="32" r="4" fill="#FFFFFF"/>
+            <circle cx="18" cy="46" r="4" fill="#FFFFFF"/>
+            <circle cx="32" cy="46" r="4" fill="#FFFFFF"/>
+            <circle cx="46" cy="46" r="4" fill="#FFFFFF"/>
+          </svg>
+          <span class="text-lg font-semibold text-white">SmbGrid</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-400 max-w-md">
+          Your website, business email, and office network—unified, secure, and always on.
+        </p>
+        <p class="mt-2 text-xs text-slate-500">Hyderabad, Telangana, India &bull; hello@smbgrid.in</p>
+      </div>
+
+      <!-- Legal & Apple App Store Compliance Links -->
+      <div class="flex flex-wrap gap-5 text-xs">
+        <button onclick="openLegal('privacy')" class="hover:text-white transition-colors">Privacy Policy</button>
+        <button onclick="openLegal('terms')" class="hover:text-white transition-colors">Terms of Service</button>
+        <button onclick="openLegal('support')" class="hover:text-white transition-colors">App Support</button>
+        <button onclick="openLegal('delete')" class="hover:text-white transition-colors">Delete Account</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal & App Review Compliance Modal -->
+  <div id="legalModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 id="legalTitle" class="text-lg font-bold text-slate-900">Policy</h3>
+        <button onclick="closeLegal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <div id="legalBody" class="mt-4 text-sm text-slate-600 space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Web3Forms hCaptcha Script -->
+  <script src="https://web3forms.com/client/script.js" async defer></script>
+
+  <!-- Interactive Cost Calculator & Legal Modal Logic -->
+  <script>
+    const slider = document.getElementById('seatSlider');
+    const seatCount = document.getElementById('seatCount');
+    const zohoTotal = document.getElementById('zohoTotal');
+    const msTotal = document.getElementById('msTotal');
+    const googleTotal = document.getElementById('googleTotal');
+    const savingsNote = document.getElementById('savingsNote');
+
+    function formatINR(num) {
+      return '\u20B9' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function updateCalculator() {
+      const seats = parseInt(slider.value, 10);
+      seatCount.textContent = seats;
+      const gst = 1.18;
+      const zoho = seats * 99 * 12 * gst;
+      const ms = seats * 170 * 12 * gst;
+      const google = seats * 270 * 12 * gst;
+
+      zohoTotal.innerHTML = `${formatINR(zoho)}<span class="text-xs font-normal text-slate-500">/yr</span>`;
+      msTotal.innerHTML = `${formatINR(ms)}<span class="text-xs font-normal text-slate-500">/yr</span>`;
+      googleTotal.innerHTML = `${formatINR(google)}<span class="text-xs font-normal text-slate-500">/yr</span>`;
+      savingsNote.textContent = `Choosing Zoho Workplace Standard saves your ${seats}-person team ${formatINR(google - zoho)}/year compared to Google Workspace Starter.`;
+    }
+    slider.addEventListener('input', updateCalculator);
+
+    const legalContent = {
+      privacy: {
+        title: 'Privacy Policy — SmbGrid',
+        body: '<p>SmbGrid collects business contact details, domain diagnostic queries, and support ticket logs solely to deliver requested IT infrastructure services.</p><p>We do not sell client data. On-device iOS network diagnostics run locally on your iPhone and are shared with SmbGrid only when you submit a support ticket.</p>'
+      },
+      terms: {
+        title: 'Terms of Service — SmbGrid',
+        body: '<p>Remote IT configuration and setup services are delivered per the agreed scope of work. Third-party domain registrar, cloud email, and hardware warranties remain governed by their respective vendor terms.</p>'
+      },
+      support: {
+        title: 'SmbGrid iOS App & Web Support',
+        body: '<p>Need assistance with your SmbGrid account, domain audit, or remote support ticket?</p><p><strong>Email:</strong> support@smbgrid.in<br/><strong>Hours:</strong> Monday – Saturday, 9:30 AM – 7:00 PM IST</p>'
+      },
+      delete: {
+        title: 'Account & Data Deletion Request',
+        body: '<p>In the SmbGrid iOS app, open <strong>Settings &rarr; Account &rarr; Delete Account</strong> for immediate permanent erasure of your profile, organization records, and support logs (excluding statutory GST tax invoices required by Indian law).</p><p>You may also request deletion by emailing <strong>privacy@smbgrid.in</strong> from your registered email address.</p>'
+      }
+    };
+
+    function openLegal(key) {
+      document.getElementById('legalTitle').textContent = legalContent[key].title;
+      document.getElementById('legalBody').innerHTML = legalContent[key].body;
+      document.getElementById('legalModal').classList.remove('hidden');
+    }
+
+    function closeLegal() {
+      document.getElementById('legalModal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
