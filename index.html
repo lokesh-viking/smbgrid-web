@@ -54,9 +54,9 @@
 
   <!-- Sticky Navigation Bar -->
   <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <!-- Connective Grid Brand Lockup -->
-      <a href="#" class="flex items-center gap-3 group" aria-label="SmbGrid Home">
+      <a href="#" class="flex items-center gap-3 group shrink-0" aria-label="SmbGrid Home">
         <svg class="w-10 h-10 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="4" y="4" width="56" height="56" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2.5"/>
           <line x1="18" y1="18" x2="46" y2="18" stroke="#CBD5E1" stroke-width="2.2"/>
@@ -75,27 +75,31 @@
           <circle cx="32" cy="46" r="4.2" fill="#1E4976"/>
           <circle cx="46" cy="46" r="4.2" fill="#1E4976"/>
         </svg>
-        <div class="leading-tight">
+        <div class="leading-tight whitespace-nowrap">
           <span class="block text-xl font-semibold tracking-tight text-brand-navy">SmbGrid</span>
           <span class="block text-[10px] font-medium tracking-wider uppercase text-slate-500">IT Infrastructure Solutions</span>
         </div>
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-        <a href="#solutions" class="hover:text-brand-navy transition-colors">Solutions</a>
-        <a href="#calculator" class="hover:text-brand-navy transition-colors">Cost Calculator</a>
-        <a href="#packages" class="hover:text-brand-navy transition-colors">Packages</a>
-        <a href="#ios-app" class="hover:text-brand-navy transition-colors">iOS Diagnostic App</a>
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] xl:text-sm font-medium text-slate-600">
+        <a href="#solutions" class="whitespace-nowrap hover:text-brand-navy transition-colors">Solutions</a>
+        <a href="#macos-stack" class="whitespace-nowrap hover:text-brand-navy transition-colors">macOS Stack</a>
+        <a href="#ios-stack" class="whitespace-nowrap hover:text-brand-navy transition-colors">iOS Stack</a>
+        <a href="#calculator" class="whitespace-nowrap hover:text-brand-navy transition-colors">Email Pricing</a>
+        <a href="#packages" class="whitespace-nowrap hover:text-brand-navy transition-colors">Packages</a>
       </nav>
 
       <!-- Header CTA -->
-      <div class="flex items-center gap-3">
-        <a href="#audit-form" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-brand-navy text-white hover:bg-brand-blue transition-colors shadow-sm">
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <a href="./portal.html" class="inline-flex items-center whitespace-nowrap px-3.5 py-2 rounded-full text-[13px] xl:text-sm font-medium border border-slate-300 text-brand-navy bg-white hover:border-brand-navy transition-colors">
+          Login / Register
+        </a>
+        <a href="#audit-form" class="hidden sm:inline-flex items-center whitespace-nowrap px-3.5 xl:px-4 py-2 rounded-full text-[13px] xl:text-sm font-medium bg-brand-navy text-white hover:bg-brand-blue transition-colors shadow-sm">
           Free DNS &amp; Email Audit
         </a>
         <!-- Replace 91XXXXXXXXXX with your WhatsApp Business number -->
-        <a href="https://wa.me/919493515800?text=Hi%20SmbGrid%2C%20I%20would%20like%20help%20with%20our%20office%20IT%20infrastructure." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shadow-sm">
+        <a href="https://wa.me/919493515800?text=Hi%20SmbGrid%2C%20I%20would%20like%20help%20with%20our%20office%20IT%20infrastructure." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 rounded-full text-[13px] xl:text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shadow-sm">
           <span>WhatsApp</span>
         </a>
       </div>
@@ -161,12 +165,12 @@
     </div>
   </section>
 
-  <!-- 5 Core SMB Daily Struggle & Remote Resolution Pillars -->
+  <!-- Core SMB Daily Struggle & Remote Resolution Pillars -->
   <section id="solutions" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="text-center max-w-2xl mx-auto mb-14">
       <span class="text-xs font-semibold uppercase tracking-widest text-brand-blue">Complete SMB Stack</span>
       <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-slate-900">Every Daily Office IT Bottleneck, Solved Remotely</h2>
-      <p class="mt-3 text-slate-600 text-sm sm:text-base">No waiting days for an on-site technician. We standardize, secure, and remotely manage the five systems your team relies on every hour.</p>
+      <p class="mt-3 text-slate-600 text-sm sm:text-base">No waiting days for an on-site technician. We standardize, secure, and remotely manage the core IT systems and Apple device stacks your team relies on every hour.</p>
     </div>
 
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -205,15 +209,53 @@
         <p class="mt-2 text-sm text-slate-600 leading-relaxed">TP-Link Omada &amp; Ubiquiti UniFi architectures with zero annual license fees, isolated Guest vs. Staff VLANs, QoS bandwidth prioritization, and dual-ISP failover.</p>
       </div>
 
-      <!-- iOS App Card -->
-      <div id="ios-app" class="rounded-2xl p-6 bg-brand-navy text-white shadow-lg flex flex-col justify-between">
+      <!-- Pillar 6: Apple Endpoint & Mobile Summary Link -->
+      <div class="apple-card rounded-2xl p-6 flex flex-col justify-between">
         <div>
-          <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-400/20 text-emerald-300 mb-3">iOS Diagnostic Companion</span>
-          <h3 class="text-lg font-bold">SmbGrid for iPhone</h3>
-          <p class="mt-2 text-sm text-slate-300 leading-relaxed">Run 10-second on-device MX/SPF/DMARC email audits, scan local office printers via Bonjour, and raise remote support tickets with live network telemetry attached.</p>
+          <div class="w-10 h-10 rounded-xl bg-slate-100 text-brand-navy flex items-center justify-center font-bold text-lg mb-4">06</div>
+          <h3 class="text-lg font-bold text-slate-900">Apple Fleet Governance</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Zero-touch Mac &amp; iPhone enrollment via Apple Business Manager, DDM update enforcement, Platform SSO, and sleep-resilient Zero Trust networking.</p>
         </div>
-        <a href="#audit-form" class="mt-5 inline-flex items-center text-sm font-semibold text-emerald-300 hover:text-emerald-200">
-          Request Early TestFlight Access &rarr;
+        <div class="mt-4 flex flex-wrap gap-3 text-xs font-semibold">
+          <a href="#macos-stack" class="text-brand-blue hover:text-brand-navy">macOS Stack &rarr;</a>
+          <a href="#ios-stack" class="text-emerald-700 hover:text-emerald-900">iOS Stack &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dedicated macOS Stack & iOS Stack Cards inside Solutions -->
+    <div class="grid md:grid-cols-2 gap-6 mt-6">
+      <!-- Pure macOS Remote IT Stack Card -->
+      <div class="rounded-2xl p-6 sm:p-7 bg-brand-navy text-white shadow-lg flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-400/20 text-emerald-300">macOS Stack</span>
+            <span class="text-[11px] text-slate-300">Est. 7–10 Business Days</span>
+          </div>
+          <h3 class="text-xl font-bold">Pure macOS Remote IT Stack</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Eliminate password drift, manual Mac setup, update nags, lid-close VPN drops, broken CUPS printing, and privacy prompt blocks using Platform SSO, ABM + ADE, DDM, Tailscale / Cloudflare Zero Trust, PrinterLogic, and ESF/PPPC.
+          </p>
+        </div>
+        <a href="#macos-stack" class="mt-5 inline-flex items-center text-sm font-semibold text-emerald-300 hover:text-emerald-200">
+          View macOS Stack &amp; Estimated Timeline &rarr;
+        </a>
+      </div>
+
+      <!-- iOS Remote IT Stack Card -->
+      <div class="rounded-2xl p-6 sm:p-7 bg-slate-900 text-white shadow-lg flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-400/20 text-blue-300">iOS Stack</span>
+            <span class="text-[11px] text-slate-300">Est. 7–10 Business Days</span>
+          </div>
+          <h3 class="text-xl font-bold">iOS &amp; iPadOS Remote IT Stack</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Solve BYOD data mixing, manual unboxing, personal Apple ID prompts, unsecured Wi-Fi, lost devices, and frontline resets using Supervised ADE + eSIM push, User Enrollment, VPP/DDM, Per-App VPN, Managed Lost Mode, and Return to Service.
+          </p>
+        </div>
+        <a href="#ios-stack" class="mt-5 inline-flex items-center text-sm font-semibold text-blue-300 hover:text-blue-200">
+          View iOS Stack &amp; Estimated Timeline &rarr;
         </a>
       </div>
     </div>
@@ -223,7 +265,7 @@
   <section id="calculator" class="py-16 sm:py-20 bg-white border-y border-slate-200/80">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-10">
-        <span class="text-xs font-semibold uppercase tracking-widest text-brand-blue">Interactive Estimator &amp; Comparison</span>
+        <span class="text-xs font-semibold uppercase tracking-widest text-brand-blue">Business Email Cost Calculator</span>
         <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">Compare Annual Business Email Costs (INR)</h2>
         <p class="mt-2 text-sm text-slate-600 max-w-2xl mx-auto">Compare <strong class="text-slate-800">Zoho Mail</strong>, <strong class="text-slate-800">Gmail (Google Workspace)</strong>, and <strong class="text-slate-800">Microsoft Email (Microsoft 365)</strong> in Indian Rupees. Adjust your team size below to calculate annual totals.</p>
       </div>
@@ -427,6 +469,276 @@
     </div>
   </section>
 
+  <!-- Pure macOS Remote IT Stack Summary & Estimated Rollout Timeline -->
+  <section id="macos-stack" class="py-16 sm:py-24 bg-white border-t border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-widest text-brand-blue">Apple-Native Remote Architecture</span>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-slate-900">Pure macOS Remote IT Stack Summary</h2>
+        <p class="mt-3 text-slate-600 text-sm sm:text-base">Purpose-built for Mac-first SMB teams. Zero-touch onboarding, passwordless SSO, silent updates, and sleep-resilient networking powered by native Apple frameworks.</p>
+      </div>
+
+      <!-- Stack Matrix Table -->
+      <div class="apple-card rounded-3xl overflow-hidden bg-white">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-900">Operational Layers, Tooling &amp; Apple Frameworks</h3>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Estimated Total Rollout: ~7–10 Business Days</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50/60 text-slate-500">
+                <th class="py-3.5 px-5 font-semibold">Operational Layer</th>
+                <th class="py-3.5 px-5 font-semibold">macOS Bottleneck Solved</th>
+                <th class="py-3.5 px-5 font-semibold">macOS-Only Tooling</th>
+                <th class="py-3.5 px-5 font-semibold">Apple Native Framework Used</th>
+                <th class="py-3.5 px-5 font-semibold whitespace-nowrap">Est. Timeline</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr class="hover:bg-slate-50/70 transition-colors">
+                <td class="py-4 px-5 font-bold text-brand-navy whitespace-nowrap">Identity</td>
+                <td class="py-4 px-5">Keychain &amp; login password drift</td>
+                <td class="py-4 px-5 font-medium text-slate-900">Platform SSO (Okta) / Iru Passport (Google)</td>
+                <td class="py-4 px-5"><code class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-800">Apple AuthenticationServices / Secure Enclave</code></td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-brand-blue">Est. Days 2–3</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/70 transition-colors">
+                <td class="py-4 px-5 font-bold text-brand-navy whitespace-nowrap">Provisioning</td>
+                <td class="py-4 px-5">Manual Mac setup &amp; offboarding wipes</td>
+                <td class="py-4 px-5 font-medium text-slate-900">Apple Business Manager + Iru / Jamf Pro / Mosyle</td>
+                <td class="py-4 px-5"><code class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-800">Automated Device Enrollment (ADE) &amp; EACS</code></td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-brand-blue">Est. Days 1–3</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/70 transition-colors">
+                <td class="py-4 px-5 font-bold text-brand-navy whitespace-nowrap">OS &amp; Apps</td>
+                <td class="py-4 px-5">Update nags &amp; permanent admin risks</td>
+                <td class="py-4 px-5 font-medium text-slate-900">DDM + MDM Auto-Apps + Privileges.app</td>
+                <td class="py-4 px-5"><code class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-800">Declarative Device Management (DDM)</code></td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700">Est. Days 4–5</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/70 transition-colors">
+                <td class="py-4 px-5 font-bold text-brand-navy whitespace-nowrap">Networking</td>
+                <td class="py-4 px-5">VPN drops on Mac lid-close/sleep</td>
+                <td class="py-4 px-5 font-medium text-slate-900">Tailscale / Cloudflare Zero Trust</td>
+                <td class="py-4 px-5"><code class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-800">Network Extension &amp; System Extensions</code></td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700">Est. Days 6–7</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/70 transition-colors">
+                <td class="py-4 px-5 font-bold text-brand-navy whitespace-nowrap">Printing</td>
+                <td class="py-4 px-5">Broken CUPS queues &amp; driver prompts</td>
+                <td class="py-4 px-5 font-medium text-slate-900">PrinterLogic / Printix</td>
+                <td class="py-4 px-5"><code class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-800">Managed CUPS &amp; AirPrint</code></td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">Est. Day 8</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/70 transition-colors">
+                <td class="py-4 px-5 font-bold text-brand-navy whitespace-nowrap">Security &amp; Support</td>
+                <td class="py-4 px-5">Battery drain &amp; privacy prompt blocks</td>
+                <td class="py-4 px-5 font-medium text-slate-900">Jamf Protect / Iru EDR + ScreenConnect</td>
+                <td class="py-4 px-5"><code class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-800">Endpoint Security Framework (ESF) &amp; PPPC</code></td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">Est. Days 9–10</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Estimated Rollout Timeline Roadmap -->
+      <div class="mt-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Estimated Implementation Timeline</h3>
+            <p class="text-xs text-slate-500">All durations are <strong>estimates</strong> for a typical 5–50 Mac SMB fleet; actual timing depends on Apple Business Manager verification, IdP setup, and device availability.</p>
+          </div>
+          <a href="#audit-form" class="text-xs font-semibold text-brand-blue hover:text-brand-navy whitespace-nowrap">Schedule macOS Readiness Call &rarr;</a>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200/90">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-blue">Phase 1 &bull; Foundation</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-700">Est. Days 1–3</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Provisioning &amp; Identity</h4>
+            <ul class="mt-3 space-y-2 text-xs text-slate-600 leading-relaxed">
+              <li>&#10003; <strong>Provisioning:</strong> Connect Apple Business Manager + Iru / Jamf Pro / Mosyle (ADE &amp; EACS wipe workflows).</li>
+              <li>&#10003; <strong>Identity:</strong> Enforce Platform SSO (Okta) or Iru Passport (Google) bound to Secure Enclave.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200/90">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Phase 2 &bull; Automation</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-700">Est. Days 4–7</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">OS, Apps &amp; Networking</h4>
+            <ul class="mt-3 space-y-2 text-xs text-slate-600 leading-relaxed">
+              <li>&#10003; <strong>OS &amp; Apps:</strong> Enable DDM update enforcement, MDM Auto-Apps, and just-in-time admin via <code class="bg-white px-1 rounded">Privileges.app</code>.</li>
+              <li>&#10003; <strong>Networking:</strong> Deploy sleep-resilient Tailscale / Cloudflare Zero Trust via Network &amp; System Extensions.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200/90">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Phase 3 &bull; Hardening</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-700">Est. Days 8–10</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Printing, Security &amp; Support</h4>
+            <ul class="mt-3 space-y-2 text-xs text-slate-600 leading-relaxed">
+              <li>&#10003; <strong>Printing:</strong> Push driverless PrinterLogic / Printix queues using Managed CUPS &amp; AirPrint.</li>
+              <li>&#10003; <strong>Security &amp; Support:</strong> Deploy Jamf Protect / Iru EDR + ScreenConnect with pre-approved ESF &amp; PPPC profiles.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- iOS Remote IT Stack Summary & Key Architectural Highlights -->
+  <section id="ios-stack" class="py-16 sm:py-24 bg-brand-surface border-t border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-widest text-brand-blue">iOS &amp; iPadOS Fleet Architecture</span>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-slate-900">iOS Remote IT Stack Summary</h2>
+        <p class="mt-3 text-slate-600 text-sm sm:text-base">Zero-touch Supervision, privacy-preserving BYOD separation, Per-App VPN, and automated Return to Service for corporate and field iPhones &amp; iPads.</p>
+      </div>
+
+      <!-- iOS Stack Matrix Table -->
+      <div class="apple-card rounded-3xl overflow-hidden bg-white">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-900">iOS Operational Layers, Tooling &amp; Apple Native Frameworks</h3>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Estimated Total Rollout: ~7–10 Business Days</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50/60 text-slate-500">
+                <th class="py-3.5 px-5 font-semibold">Operational Layer</th>
+                <th class="py-3.5 px-5 font-semibold">iOS Bottleneck Solved</th>
+                <th class="py-3.5 px-5 font-semibold">iOS-Only Tooling</th>
+                <th class="py-3.5 px-5 font-semibold">Apple Native Framework Used</th>
+                <th class="py-3.5 px-5 font-semibold whitespace-nowrap">Est. Timeline</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr class="hover:bg-slate-50/70 transition-colors">
+                <td class="py-4 px-5 font-bold text-brand-navy whitespace-nowrap">Identity &amp; BYOD</td>
+                <td class="py-4 px-5">Personal vs. work data mixing &amp; MFA friction</td>
+                <td class="py-4 px-5 font-medium text-slate-900">Managed Apple Accounts + Okta / Google / Entra ID</td>
+                <td class="py-4 px-5"><code class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-800">Enrollment SSO &amp; Account-Driven User Enrollment</code></td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-brand-blue">Est. Days 2–3</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/70 transition-colors">
+                <td class="py-4 px-5 font-bold text-brand-navy whitespace-nowrap">Provisioning</td>
+                <td class="py-4 px-5">Manual unboxing, SIM setup &amp; Activation Lock</td>
+                <td class="py-4 px-5 font-medium text-slate-900">Apple Business (formerly ABM) + Iru / Jamf Pro / Mosyle</td>
+                <td class="py-4 px-5"><code class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-800">Automated Device Enrollment (ADE) &amp; Supervised Mode</code></td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-brand-blue">Est. Days 1–3</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/70 transition-colors">
+                <td class="py-4 px-5 font-bold text-brand-navy whitespace-nowrap">Apps &amp; OS Updates</td>
+                <td class="py-4 px-5">Personal Apple ID prompts &amp; unpatched iOS</td>
+                <td class="py-4 px-5 font-medium text-slate-900">Apps &amp; Books (VPP) + MDM Update Enforcement</td>
+                <td class="py-4 px-5"><code class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-800">Declarative Device Management (DDM) &amp; Managed Apps</code></td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700">Est. Days 4–5</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/70 transition-colors">
+                <td class="py-4 px-5 font-bold text-brand-navy whitespace-nowrap">Connectivity</td>
+                <td class="py-4 px-5">Unsecured public Wi-Fi &amp; manual carrier setup</td>
+                <td class="py-4 px-5 font-medium text-slate-900">Tailscale / Cloudflare Zero Trust + eSIM Push</td>
+                <td class="py-4 px-5"><code class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-800">Per-App VPN &amp; Remote eSIM Provisioning</code></td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700">Est. Days 6–7</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/70 transition-colors">
+                <td class="py-4 px-5 font-bold text-brand-navy whitespace-nowrap">Security &amp; Loss</td>
+                <td class="py-4 px-5">Stolen phones, phishing &amp; unencrypted backups</td>
+                <td class="py-4 px-5 font-medium text-slate-900">Jamf Threat Defense / Lookout + Managed Lost Mode</td>
+                <td class="py-4 px-5"><code class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-800">Managed Lost Mode, Activation Lock Bypass &amp; Data Protection</code></td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">Est. Days 8–9</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/70 transition-colors">
+                <td class="py-4 px-5 font-bold text-brand-navy whitespace-nowrap">Shared &amp; Field Ops</td>
+                <td class="py-4 px-5">Shift handoffs &amp; frontline device resets</td>
+                <td class="py-4 px-5 font-medium text-slate-900">Shared iPad / Return to Service + Self-Service</td>
+                <td class="py-4 px-5"><code class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-800">Return to Service (automated wipe &amp; re-enroll)</code></td>
+                <td class="py-4 px-5 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">Est. Day 10</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Key Architectural Highlights for iOS -->
+      <div class="mt-10">
+        <h3 class="text-lg font-bold text-slate-900 mb-5">Key Architectural Highlights for iOS</h3>
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="apple-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="w-8 h-8 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xs">01</span>
+              <h4 class="font-bold text-slate-900 text-base">Zero-Touch Supervision &amp; eSIM</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">Corporate iPhones ship directly from the carrier or Apple to the employee. Upon boot, Automated Device Enrollment places the iPhone into Supervised Mode, pushes the cellular eSIM silently, blocks personal Apple Account Activation Lock, and installs work apps via device-assigned licenses (no Apple ID required).</p>
+          </div>
+
+          <div class="apple-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs">02</span>
+              <h4 class="font-bold text-slate-900 text-base">BYOD Separation (User Enrollment)</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">For employee-owned iPhones, Account-Driven User Enrollment creates a cryptographically separated APFS volume for corporate data and apps. IT can remotely wipe corporate email, Slack, and VPN credentials upon offboarding without seeing or touching personal photos, iMessages, or apps.</p>
+          </div>
+
+          <div class="apple-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center font-bold text-xs">03</span>
+              <h4 class="font-bold text-slate-900 text-base">Per-App VPN &amp; Zero Trust</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">Instead of routing a user's entire iPhone through a corporate tunnel, MDM binds Zero Trust / VPN extensions strictly to managed work apps (e.g., internal web apps, Slack, Drive), preserving battery life and personal privacy.</p>
+          </div>
+
+          <div class="apple-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs">04</span>
+              <h4 class="font-bold text-slate-900 text-base">Return to Service (Frontline/Shared Devices)</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">For field, retail, or shared iPads and iPhones, IT sends a single Return to Service command that wipes user data, preserves Wi-Fi/cellular settings, and automatically re-enrolls the device into its baseline configuration in minutes without physical IT intervention.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estimated iOS Rollout Timeline -->
+      <div class="mt-10 bg-white rounded-2xl border border-slate-200/90 p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Estimated iOS Rollout Timeline</h3>
+            <p class="text-xs text-slate-500">All timelines are <strong>estimates</strong> (~7–10 business days end-to-end) and depend on Apple Business verification, carrier eSIM readiness, and corporate vs. BYOD enrollment mix.</p>
+          </div>
+          <a href="#audit-form" class="text-xs font-semibold text-brand-blue hover:text-brand-navy whitespace-nowrap">Request iOS Fleet Rollout Plan &rarr;</a>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 text-xs text-slate-600">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="font-bold text-brand-blue mb-1">Phase 1 &bull; Est. Days 1–3</div>
+            <div class="font-semibold text-slate-900 mb-1">ABM, ADE &amp; Identity / BYOD</div>
+            <p>Link Apple Business + MDM, configure Supervised Mode, Managed Apple Accounts, and Enrollment SSO.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="font-bold text-indigo-700 mb-1">Phase 2 &bull; Est. Days 4–7</div>
+            <div class="font-semibold text-slate-900 mb-1">VPP Apps, DDM, eSIM &amp; Per-App VPN</div>
+            <p>Push device-assigned Apps &amp; Books, DDM iOS update rules, silent eSIM, and Tailscale / Cloudflare Per-App VPN.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="font-bold text-emerald-700 mb-1">Phase 3 &bull; Est. Days 8–10</div>
+            <div class="font-semibold text-slate-900 mb-1">Threat Defense, Lost Mode &amp; RTS</div>
+            <p>Enable Jamf Threat Defense / Lookout, Activation Lock Bypass, Managed Lost Mode, and Return to Service workflows.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Free Audit Lead Capture Form (Web3Forms Free + built-in hCaptcha) -->
   <section id="audit-form" class="py-16 bg-brand-navy text-white">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
@@ -471,6 +783,8 @@
             <option value="Business Email & Spam Fix">Business Email Migration &amp; SPF/DMARC Fix</option>
             <option value="Printer & Scanner Setup">Office Printer &amp; Scanner Troubleshooting</option>
             <option value="Windows / macOS & Tally Support">Windows / macOS Performance &amp; Tally Support</option>
+            <option value="Pure macOS Remote IT Stack">Pure macOS Remote IT Stack (ABM, MDM &amp; SSO)</option>
+            <option value="iOS & iPadOS Remote IT Stack">iOS &amp; iPadOS Remote IT Stack (BYOD, ABM &amp; eSIM)</option>
             <option value="Office Wi-Fi & Network">Office Wi-Fi, VLANs &amp; ISP Failover</option>
           </select>
         </div>
