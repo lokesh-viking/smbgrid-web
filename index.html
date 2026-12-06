@@ -220,45 +220,144 @@
   </section>
 
   <!-- Interactive SMB Email & License Savings Calculator -->
-  <section id="calculator" class="py-16 bg-white border-y border-slate-200/80">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+  <section id="calculator" class="py-16 sm:py-20 bg-white border-y border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-10">
-        <span class="text-xs font-semibold uppercase tracking-widest text-brand-blue">Interactive Estimator</span>
+        <span class="text-xs font-semibold uppercase tracking-widest text-brand-blue">Interactive Estimator &amp; Comparison</span>
         <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">Compare Annual Business Email Costs (INR)</h2>
-        <p class="mt-2 text-sm text-slate-600">Slide your team size to see annual license totals (including 18% GST) across India's top suites.</p>
+        <p class="mt-2 text-sm text-slate-600 max-w-2xl mx-auto">Compare <strong class="text-slate-800">Zoho Mail</strong>, <strong class="text-slate-800">Gmail (Google Workspace)</strong>, and <strong class="text-slate-800">Microsoft Email (Microsoft 365)</strong> in Indian Rupees. Adjust your team size below to calculate annual totals.</p>
       </div>
 
       <div class="apple-card rounded-3xl p-6 sm:p-8 bg-slate-50/70">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <label for="seatSlider" class="text-base font-semibold text-slate-800">
-            Team Size: <span id="seatCount" class="text-2xl font-bold text-brand-blue ml-1">10</span> <span class="text-sm font-normal text-slate-500">employees</span>
-          </label>
-          <input id="seatSlider" type="range" min="3" max="100" value="10" class="w-full sm:w-72 accent-brand-navy cursor-pointer" />
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <label for="seatSlider" class="text-base font-semibold text-slate-800">
+              Team Size: <span id="seatCount" class="text-2xl font-bold text-brand-blue ml-1">10</span> <span class="text-sm font-normal text-slate-500">employees</span>
+            </label>
+            <div class="mt-2 flex flex-wrap items-center gap-2">
+              <button type="button" data-seats="5" class="seat-preset px-2.5 py-1 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:border-brand-blue">5 Seats</button>
+              <button type="button" data-seats="10" class="seat-preset px-2.5 py-1 rounded-full text-xs font-medium bg-brand-navy text-white border border-brand-navy">10 Seats</button>
+              <button type="button" data-seats="25" class="seat-preset px-2.5 py-1 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:border-brand-blue">25 Seats</button>
+              <button type="button" data-seats="50" class="seat-preset px-2.5 py-1 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:border-brand-blue">50 Seats</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:items-end gap-2">
+            <input id="seatSlider" type="range" min="1" max="100" value="10" class="w-full md:w-72 accent-brand-navy cursor-pointer" />
+            <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+              <input id="gstToggle" type="checkbox" checked class="rounded border-slate-300 text-brand-navy focus:ring-brand-blue" />
+              <span>Include 18% GST in annual totals</span>
+            </label>
+          </div>
         </div>
 
         <div class="grid sm:grid-cols-3 gap-4">
           <div class="bg-white rounded-2xl p-5 border-2 border-emerald-500 relative">
             <span class="absolute -top-2.5 right-4 bg-emerald-600 text-white text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">Best Value</span>
-            <div class="text-sm font-semibold text-slate-500">Zoho Workplace Standard</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Zoho Email</div>
+            <div class="text-sm font-semibold text-slate-700 mt-0.5">Zoho Workplace Standard</div>
             <div id="zohoTotal" class="mt-2 text-2xl font-bold text-slate-900">&#8377;14,018<span class="text-xs font-normal text-slate-500">/yr</span></div>
-            <p class="mt-1 text-xs text-slate-500">&#8377;99/user/mo + 18% GST &bull; India Data Center</p>
+            <p id="zohoSubtext" class="mt-1 text-xs text-slate-500">&#8377;99/user/mo + 18% GST &bull; India Data Center (30 GB)</p>
+            <p class="mt-2 text-[11px] font-medium text-emerald-700">Also available: Mail Lite (&#8377;59/mo) &amp; Forever Free (&le;5 users, &#8377;0)</p>
           </div>
 
           <div class="bg-white rounded-2xl p-5 border border-slate-200">
-            <div class="text-sm font-semibold text-slate-500">Microsoft 365 Business Basic</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-blue-700">Microsoft Email</div>
+            <div class="text-sm font-semibold text-slate-700 mt-0.5">Microsoft 365 Business Basic</div>
             <div id="msTotal" class="mt-2 text-2xl font-bold text-slate-900">&#8377;24,072<span class="text-xs font-normal text-slate-500">/yr</span></div>
-            <p class="mt-1 text-xs text-slate-500">&#8377;170/user/mo + 18% GST &bull; Web Office + Teams</p>
+            <p id="msSubtext" class="mt-1 text-xs text-slate-500">&#8377;170/user/mo + 18% GST &bull; 50 GB Exchange + 1 TB OneDrive</p>
+            <p class="mt-2 text-[11px] text-slate-500">Includes Teams, SharePoint &amp; Web Office apps</p>
           </div>
 
           <div class="bg-white rounded-2xl p-5 border border-slate-200">
-            <div class="text-sm font-semibold text-slate-500">Google Workspace Starter</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-rose-700">Gmail for Business</div>
+            <div class="text-sm font-semibold text-slate-700 mt-0.5">Google Workspace Starter</div>
             <div id="googleTotal" class="mt-2 text-2xl font-bold text-slate-900">&#8377;38,232<span class="text-xs font-normal text-slate-500">/yr</span></div>
-            <p class="mt-1 text-xs text-slate-500">&#8377;270/user/mo + 18% GST &bull; Gmail + Meet + Drive</p>
+            <p id="googleSubtext" class="mt-1 text-xs text-slate-500">&#8377;270/user/mo + 18% GST &bull; Gmail + 30 GB Drive + Meet</p>
+            <p class="mt-2 text-[11px] text-slate-500">Familiar Gmail UI, Docs, Sheets &amp; Gemini features</p>
           </div>
         </div>
+
         <p id="savingsNote" class="mt-4 text-xs text-center text-emerald-700 font-medium">
           Choosing Zoho Workplace Standard saves your 10-person team &#8377;24,214/year compared to Google Workspace Starter.
         </p>
+
+        <!-- Detailed Side-by-Side Annual Cost & Feature Comparison Table -->
+        <div class="mt-8 bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <h3 class="text-sm font-bold text-slate-900">Side-by-Side Annual Business Email Breakdown (INR)</h3>
+            <span class="text-xs text-slate-500">Annual commitment list rates &bull; Live totals for <strong id="tableSeatCount" class="text-slate-800">10</strong> seats</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 bg-slate-50/50">
+                  <th class="py-3 px-4 font-semibold">Provider &amp; Plan</th>
+                  <th class="py-3 px-4 font-semibold">Monthly / User</th>
+                  <th class="py-3 px-4 font-semibold">Annual / User</th>
+                  <th class="py-3 px-4 font-semibold">Team Total / Yr</th>
+                  <th class="py-3 px-4 font-semibold">Storage &amp; Client Access</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr class="bg-emerald-50/40">
+                  <td class="py-3.5 px-4">
+                    <div class="font-semibold text-slate-900">Zoho Mail Forever Free</div>
+                    <div class="text-[11px] text-emerald-700 font-medium">Up to 5 users on 1 custom domain</div>
+                  </td>
+                  <td class="py-3.5 px-4 font-medium">&#8377;0</td>
+                  <td class="py-3.5 px-4 font-medium">&#8377;0</td>
+                  <td id="rowZohoFree" class="py-3.5 px-4 font-bold text-emerald-700">N/A (&gt;5 seats)</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600">5 GB/user &bull; Web &amp; Zoho mobile app (no IMAP/Outlook)</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4">
+                    <div class="font-semibold text-slate-900">Zoho Mail Lite (5 GB)</div>
+                    <div class="text-[11px] text-slate-500">Dedicated business email</div>
+                  </td>
+                  <td class="py-3.5 px-4">&#8377;59</td>
+                  <td id="perUserZohoLite" class="py-3.5 px-4">&#8377;835</td>
+                  <td id="rowZohoLite" class="py-3.5 px-4 font-bold text-slate-900">&#8377;8,354</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600">5 GB/user &bull; IMAP/POP/ActiveSync (Outlook &amp; Apple Mail)</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4">
+                    <div class="font-semibold text-slate-900">Zoho Workplace Standard</div>
+                    <div class="text-[11px] text-emerald-700 font-medium">Most Popular Value Suite</div>
+                  </td>
+                  <td class="py-3.5 px-4">&#8377;99</td>
+                  <td id="perUserZohoWp" class="py-3.5 px-4">&#8377;1,402</td>
+                  <td id="rowZohoWp" class="py-3.5 px-4 font-bold text-brand-navy">&#8377;14,018</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600">30 GB mail + 10 GB Drive &bull; IMAP/Outlook + Office Apps</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4">
+                    <div class="font-semibold text-slate-900">Microsoft 365 Business Basic</div>
+                    <div class="text-[11px] text-slate-500">Microsoft Exchange Email</div>
+                  </td>
+                  <td class="py-3.5 px-4">&#8377;170</td>
+                  <td id="perUserMs" class="py-3.5 px-4">&#8377;2,407</td>
+                  <td id="rowMs" class="py-3.5 px-4 font-bold text-slate-900">&#8377;24,072</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600">50 GB mailbox + 1 TB OneDrive &bull; Outlook, Teams &amp; Web Office</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4">
+                    <div class="font-semibold text-slate-900">Google Workspace Business Starter</div>
+                    <div class="text-[11px] text-slate-500">Gmail for Business</div>
+                  </td>
+                  <td class="py-3.5 px-4">&#8377;270</td>
+                  <td id="perUserGoogle" class="py-3.5 px-4">&#8377;3,823</td>
+                  <td id="rowGoogle" class="py-3.5 px-4 font-bold text-slate-900">&#8377;38,232</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600">30 GB pooled storage &bull; Gmail, Meet, Drive, Docs &amp; Sheets</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+            <span>All plans configured by SmbGrid with custom domain MX, SPF, DKIM &amp; DMARC anti-spam records.</span>
+            <a href="#audit-form" class="font-semibold text-brand-blue hover:text-brand-navy whitespace-nowrap">Get Email Migration Quote &rarr;</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -449,30 +548,97 @@
   <!-- Interactive Cost Calculator & Legal Modal Logic -->
   <script>
     const slider = document.getElementById('seatSlider');
+    const gstToggle = document.getElementById('gstToggle');
     const seatCount = document.getElementById('seatCount');
+    const tableSeatCount = document.getElementById('tableSeatCount');
     const zohoTotal = document.getElementById('zohoTotal');
     const msTotal = document.getElementById('msTotal');
     const googleTotal = document.getElementById('googleTotal');
+    const zohoSubtext = document.getElementById('zohoSubtext');
+    const msSubtext = document.getElementById('msSubtext');
+    const googleSubtext = document.getElementById('googleSubtext');
     const savingsNote = document.getElementById('savingsNote');
+    const presetButtons = document.querySelectorAll('.seat-preset');
+
+    const rowZohoFree = document.getElementById('rowZohoFree');
+    const perUserZohoLite = document.getElementById('perUserZohoLite');
+    const rowZohoLite = document.getElementById('rowZohoLite');
+    const perUserZohoWp = document.getElementById('perUserZohoWp');
+    const rowZohoWp = document.getElementById('rowZohoWp');
+    const perUserMs = document.getElementById('perUserMs');
+    const rowMs = document.getElementById('rowMs');
+    const perUserGoogle = document.getElementById('perUserGoogle');
+    const rowGoogle = document.getElementById('rowGoogle');
 
     function formatINR(num) {
       return '\u20B9' + Math.round(num).toLocaleString('en-IN');
     }
 
+    function updatePresetStyles(activeSeats) {
+      presetButtons.forEach((btn) => {
+        const val = parseInt(btn.dataset.seats, 10);
+        if (val === activeSeats) {
+          btn.className = 'seat-preset px-2.5 py-1 rounded-full text-xs font-medium bg-brand-navy text-white border border-brand-navy';
+        } else {
+          btn.className = 'seat-preset px-2.5 py-1 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:border-brand-blue';
+        }
+      });
+    }
+
     function updateCalculator() {
       const seats = parseInt(slider.value, 10);
-      seatCount.textContent = seats;
-      const gst = 1.18;
-      const zoho = seats * 99 * 12 * gst;
-      const ms = seats * 170 * 12 * gst;
-      const google = seats * 270 * 12 * gst;
+      const includeGST = gstToggle.checked;
+      const gst = includeGST ? 1.18 : 1.0;
+      const gstLabel = includeGST ? '+ 18% GST' : 'excl. GST';
 
-      zohoTotal.innerHTML = `${formatINR(zoho)}<span class="text-xs font-normal text-slate-500">/yr</span>`;
-      msTotal.innerHTML = `${formatINR(ms)}<span class="text-xs font-normal text-slate-500">/yr</span>`;
-      googleTotal.innerHTML = `${formatINR(google)}<span class="text-xs font-normal text-slate-500">/yr</span>`;
-      savingsNote.textContent = `Choosing Zoho Workplace Standard saves your ${seats}-person team ${formatINR(google - zoho)}/year compared to Google Workspace Starter.`;
+      seatCount.textContent = seats;
+      tableSeatCount.textContent = seats;
+      updatePresetStyles(seats);
+
+      const zohoLitePerUser = 59 * 12 * gst;
+      const zohoWpPerUser = 99 * 12 * gst;
+      const msPerUser = 170 * 12 * gst;
+      const googlePerUser = 270 * 12 * gst;
+
+      const zohoLiteTeam = seats * zohoLitePerUser;
+      const zohoWpTeam = seats * zohoWpPerUser;
+      const msTeam = seats * msPerUser;
+      const googleTeam = seats * googlePerUser;
+
+      zohoTotal.innerHTML = `${formatINR(zohoWpTeam)}<span class="text-xs font-normal text-slate-500">/yr</span>`;
+      msTotal.innerHTML = `${formatINR(msTeam)}<span class="text-xs font-normal text-slate-500">/yr</span>`;
+      googleTotal.innerHTML = `${formatINR(googleTeam)}<span class="text-xs font-normal text-slate-500">/yr</span>`;
+
+      zohoSubtext.innerHTML = `&#8377;99/user/mo ${gstLabel} &bull; India Data Center (30 GB)`;
+      msSubtext.innerHTML = `&#8377;170/user/mo ${gstLabel} &bull; 50 GB Exchange + 1 TB OneDrive`;
+      googleSubtext.innerHTML = `&#8377;270/user/mo ${gstLabel} &bull; Gmail + 30 GB Drive + Meet`;
+
+      rowZohoFree.textContent = seats <= 5 ? '\u20B90/yr (Eligible)' : 'N/A (>5 seats)';
+      perUserZohoLite.textContent = formatINR(zohoLitePerUser);
+      rowZohoLite.textContent = formatINR(zohoLiteTeam);
+      perUserZohoWp.textContent = formatINR(zohoWpPerUser);
+      rowZohoWp.textContent = formatINR(zohoWpTeam);
+      perUserMs.textContent = formatINR(msPerUser);
+      rowMs.textContent = formatINR(msTeam);
+      perUserGoogle.textContent = formatINR(googlePerUser);
+      rowGoogle.textContent = formatINR(googleTeam);
+
+      if (seats <= 5) {
+        savingsNote.textContent = `For ${seats} user${seats === 1 ? '' : 's'}, Zoho Mail Forever Free costs ₹0/yr, or Zoho Workplace saves ${formatINR(googleTeam - zohoWpTeam)}/year vs. Google Workspace Starter.`;
+      } else {
+        savingsNote.textContent = `Choosing Zoho Workplace Standard saves your ${seats}-person team ${formatINR(googleTeam - zohoWpTeam)}/year compared to Google Workspace Starter (or ${formatINR(googleTeam - zohoLiteTeam)}/year with Zoho Mail Lite).`;
+      }
     }
+
     slider.addEventListener('input', updateCalculator);
+    gstToggle.addEventListener('change', updateCalculator);
+    presetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        slider.value = btn.dataset.seats;
+        updateCalculator();
+      });
+    });
+    updateCalculator();
 
     const legalContent = {
       privacy: {
