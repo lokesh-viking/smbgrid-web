@@ -265,7 +265,7 @@
       <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
         <span class="text-xs text-slate-500">Need help applying this?</span>
         <div class="flex items-center gap-2">
-          <a id="modalWhatsAppBtn" href="https://wa.me/919493515800?text=Hi%20SmbGrid%2C%20I%20have%20a%20question%20about%20a%20KB%20guide." target="_blank" rel="noopener" class="px-4 py-2 rounded-full text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors">
+          <a id="modalWhatsappBtn" href="https://wa.me/919493515800?text=Hi%20SmbGrid%2C%20I%20have%20a%20question%20about%20a%20KB%20guide." target="_blank" rel="noopener" class="px-4 py-2 rounded-full text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors">
             Ask on WhatsApp
           </a>
           <button onclick="closeArticle()" class="px-4 py-2 rounded-full text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100 transition-colors">
@@ -489,10 +489,6 @@
 
     let activeCategory = 'all';
     const searchInput = document.getElementById('kbSearch');
-    kbArticles.forEach((article, idx) => {
-      article.articleNo = `SmbGridKB-${String(idx).padStart(3, '0')}`;
-    });
-
     const kbGrid = document.getElementById('kbGrid');
     const emptyState = document.getElementById('emptyState');
     const resultsCount = document.getElementById('resultsCount');
@@ -503,7 +499,7 @@
       const filtered = kbArticles.filter((article) => {
         const matchesCat = activeCategory === 'all' || article.category === activeCategory;
         const matchesQuery = !query ||
-          article.articleNo.toLowerCase().includes(query) ||
+          article.articleNumber.toLowerCase().includes(query) ||
           article.title.toLowerCase().includes(query) ||
           article.summary.toLowerCase().includes(query) ||
           article.keywords.toLowerCase().includes(query) ||
@@ -535,7 +531,7 @@
               <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-brand-navy">
                 ${article.categoryLabel}
               </span>
-              <span class="text-xs font-mono text-slate-400">${article.articleNo} &bull; ${article.readTime}</span>
+              <span class="text-xs text-slate-400 font-mono">${article.articleNumber} &bull; ${article.readTime}</span>
             </div>
             <h3 class="text-lg font-bold text-brand-navy leading-snug">${article.title}</h3>
             <p class="mt-2 text-sm text-slate-600 leading-relaxed">${article.summary}</p>
@@ -548,14 +544,18 @@
       `).join('');
     }
 
+    kbArticles.forEach((article, index) => {
+      article.articleNumber = `SmbGridKB-${888 + index}`;
+    });
+
     function openArticle(id) {
       const article = kbArticles.find((a) => a.id === id);
       if (!article) return;
-      document.getElementById('modalCategory').textContent = `${article.articleNo} • ${article.categoryLabel} • ${article.readTime}`;
+      document.getElementById('modalCategory').textContent = `${article.articleNumber} • ${article.categoryLabel} • ${article.readTime}`;
       document.getElementById('modalTitle').textContent = article.title;
       document.getElementById('modalBody').innerHTML = article.body;
-      const waMessage = `Hi SmbGrid, I have a question about a KB guide.\n\nArticle No: ${article.articleNo}\nTitle: ${article.title}\nCategory: ${article.categoryLabel}`;
-      document.getElementById('modalWhatsAppBtn').href = `https://wa.me/919493515800?text=${encodeURIComponent(waMessage)}`;
+      const waMessage = `Hi SmbGrid, I have a question about a KB guide.\nArticle ID: ${article.articleNumber}\nTitle: ${article.title}\nCategory: ${article.categoryLabel}`;
+      document.getElementById('modalWhatsappBtn').href = `https://wa.me/919493515800?text=${encodeURIComponent(waMessage)}`;
       document.getElementById('articleModal').classList.remove('hidden');
     }
 
