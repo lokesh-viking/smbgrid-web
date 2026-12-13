@@ -201,7 +201,10 @@
               <p>&bull; Pure macOS &amp; iOS Remote IT Support</p>
             </div>
             <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-              <a href="./index.html#audit-form" class="flex-1 py-2.5 px-4 rounded-lg text-xs font-semibold bg-brand-navy text-white hover:bg-brand-blue transition-colors">
+              <a href="./support/" class="flex-1 py-2.5 px-4 rounded-lg text-xs font-semibold bg-brand-navy text-white hover:bg-brand-blue transition-colors">
+                Open SmbGrid KB &rarr;
+              </a>
+              <a href="./index.html#audit-form" class="py-2.5 px-4 rounded-lg text-xs font-semibold border border-slate-200 text-brand-navy hover:bg-slate-50 transition-colors">
                 Request IT Support
               </a>
               <button id="signOutBtn" type="button" class="py-2.5 px-4 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
@@ -227,6 +230,9 @@
       url: 'https://nlvqjqfbuesjypjkrayp.supabase.co',
       anonKey: 'sb_publishable_A5CXD3QPitJOLB-EErmuFA_7mgbuLbX'
     };
+
+    const SESSION_STORAGE_KEY = 'smbgrid_auth_session';
+    const redirectTarget = new URLSearchParams(window.location.search).get('redirect');
 
     let mode = 'login';      // 'login' | 'register'
     let emailOtpSent = false;
@@ -415,7 +421,7 @@
         const typesToTry = [primaryType, fallbackType];
 
         let lastError = 'Invalid or expired Email OTP.';
-        let verified = false;
+        let authData = null;
 
         for (const verifyType of typesToTry) {
           const res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/verify`, {
@@ -428,16 +434,22 @@
           });
           const data = await res.json().catch(() => ({}));
           if (res.ok) {
-            verified = true;
+            authData = data;
             break;
           }
           lastError = data.msg || data.error_description || lastError;
         }
 
-        if (!verified) {
+        if (!authData) {
           throw new Error(lastError);
         }
-        showWelcome(email);
+
+        saveSession(authData, email);
+        if (redirectTarget === 'support') {
+          window.location.replace('./support/');
+          return;
+        }
+        showWelcome(authData.user?.email || email);
       } catch (err) {
         showStatus(err.message || 'Email OTP verification failed.', true);
       } finally {
@@ -446,11 +458,90 @@
       }
     }
 
+    function saveSession(data, fallbackEmail) {
+      if (!data || !data.access_token) return;
+      const expiresIn = Number(data.expires_in || 3600);
+      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+        access_token: data.access_token,
+        refresh_token: data.refresh_token || '',
+        expires_at: Date.now() + expiresIn * 1000,
+        email: data.user?.email || fallbackEmail
+      }));
+    }
+
+    async function restoreExistingSession() {
+      const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+      if (!raw || !hasSupabaseConfig()) return;
+      let session;
+      try { session = JSON.parse(raw); } catch { localStorage.removeItem(SESSION_STORAGE_KEY); return; }
+      if (!session?.access_token) return;
+
+      try {
+        let res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/user`, {
+          headers: {
+            'apikey': SUPABASE_CONFIG.anonKey,
+            'Authorization': `Bearer ${session.access_token}`
+          }
+        });
+
+        if (!res.ok && session.refresh_token) {
+          const refreshRes = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/token?grant_type=refresh_token`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': SUPABASE_CONFIG.anonKey
+            },
+            body: JSON.stringify({ refresh_token: session.refresh_token })
+          });
+          if (refreshRes.ok) {
+            const refreshed = await refreshRes.json();
+            saveSession(refreshed, session.email);
+            session = refreshed;
+            res = { ok: true };
+          }
+        }
+
+        if (!res.ok) {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+          return;
+        }
+
+        if (redirectTarget === 'support') {
+          window.location.replace('./support/');
+          return;
+        }
+        showWelcome(session.user?.email || session.email || '');
+      } catch {
+        // Keep login form usable if offline
+      }
+    }
+
+    async function signOut() {
+      const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      if (raw && hasSupabaseConfig()) {
+        try {
+          const session = JSON.parse(raw);
+          if (session?.access_token) {
+            await fetch(`${SUPABASE_CONFIG.url}/auth/v1/logout`, {
+              method: 'POST',
+              headers: {
+                'apikey': SUPABASE_CONFIG.anonKey,
+                'Authorization': `Bearer ${session.access_token}`
+              }
+            });
+          }
+        } catch {}
+      }
+      mode = 'login';
+      renderMode();
+    }
+
     tabLogin.addEventListener('click', () => { mode = 'login'; renderMode(); });
     tabRegister.addEventListener('click', () => { mode = 'register'; renderMode(); });
     changeDetailsBtn.addEventListener('click', () => { clearStatus(); resetOtpStep(); emailInput.focus(); });
     resendOtpBtn.addEventListener('click', requestEmailOtp);
-    signOutBtn.addEventListener('click', () => { mode = 'login'; renderMode(); });
+    signOutBtn.addEventListener('click', signOut);
 
     mobileInput.addEventListener('input', () => {
       mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 10);
@@ -458,7 +549,7 @@
     });
 
     emailOtpInput.addEventListener('input', () => {
-      emailOtpInput.value = emailOtpInput.value.replace(/\D/g, '').slice(0, 6);
+      emailOtpInput.value = emailOtpInput.value.replace(/\D/g, '').slice(0, 8);
       updateSubmitState();
     });
 
@@ -477,6 +568,7 @@
     });
 
     renderMode();
+    restoreExistingSession();
   </script>
 </body>
 </html>
