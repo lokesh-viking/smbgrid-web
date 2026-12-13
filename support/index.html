@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmbGrid KB | support.smbgrid.com</title>
+  <meta name="description" content="SmbGrid Knowledge Base (support.smbgrid.com) — Step-by-step guides for Cloudflare DNS, Zoho Mail India DC, Office Wi-Fi &amp; VLANs, macOS fleet, and the SmbGrid iOS app." />
+  <meta name="theme-color" content="#163A5F" />
+
+  <!-- Inline SVG Favicon matching Connective Grid Logo -->
+  <link rel="icon" type="image/svg+xml" href="../logo.svg" />
+
+  <!-- Tailwind CSS via CDN for zero-build-step Cloudflare Pages deployment -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Inter', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#163A5F',
+              blue: '#1E4976',
+              mint: '#34D399',
+              slate: '#64748B',
+              surface: '#F5F7FA'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .apple-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 4px 24px -4px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .apple-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.09);
+      border-color: rgba(30, 73, 118, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-brand-surface text-slate-900 antialiased overflow-x-hidden selection:bg-brand-blue selection:text-white">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Connective Grid Brand Lockup -->
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="../index.html" class="flex items-center gap-3 group" aria-label="SmbGrid Home">
+          <svg class="w-10 h-10 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="56" height="56" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2.5"/>
+            <line x1="18" y1="18" x2="46" y2="18" stroke="#CBD5E1" stroke-width="2.2"/>
+            <line x1="18" y1="32" x2="46" y2="32" stroke="#CBD5E1" stroke-width="2.2"/>
+            <line x1="18" y1="46" x2="46" y2="46" stroke="#CBD5E1" stroke-width="2.2"/>
+            <line x1="18" y1="18" x2="18" y2="46" stroke="#CBD5E1" stroke-width="2.2"/>
+            <line x1="32" y1="18" x2="32" y2="46" stroke="#CBD5E1" stroke-width="2.2"/>
+            <line x1="46" y1="18" x2="46" y2="46" stroke="#CBD5E1" stroke-width="2.2"/>
+            <circle cx="18" cy="18" r="4.2" fill="#1E4976"/>
+            <circle cx="32" cy="18" r="4.2" fill="#1E4976"/>
+            <circle cx="46" cy="18" r="4.2" fill="#1E4976"/>
+            <circle cx="18" cy="32" r="4.2" fill="#1E4976"/>
+            <circle cx="32" cy="32" r="5" fill="#34D399"/>
+            <circle cx="46" cy="32" r="4.2" fill="#1E4976"/>
+            <circle cx="18" cy="46" r="4.2" fill="#1E4976"/>
+            <circle cx="32" cy="46" r="4.2" fill="#1E4976"/>
+            <circle cx="46" cy="46" r="4.2" fill="#1E4976"/>
+          </svg>
+          <div class="leading-tight whitespace-nowrap">
+            <span class="block text-xl font-semibold tracking-tight text-brand-navy">SmbGrid</span>
+            <span class="block text-[10px] font-medium tracking-wider uppercase text-slate-500">Knowledge Base</span>
+          </div>
+        </a>
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-slate-100 text-slate-600 border border-slate-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-mint"></span>
+          support.smbgrid.com
+        </span>
+      </div>
+
+      <!-- Header CTA -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="../index.html" class="hidden sm:inline-flex items-center whitespace-nowrap px-3.5 py-2 rounded-full text-[13px] xl:text-sm font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy hover:shadow-sm transition-colors">
+          &larr; Main Site
+        </a>
+        <a href="../portal.html" class="inline-flex items-center whitespace-nowrap px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] xl:text-sm font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy hover:shadow-sm transition-colors">
+          Login / Register
+        </a>
+        <a href="https://wa.me/919493515800?text=Hi%20SmbGrid%2C%20I%20need%20help%20with%20an%20issue%20from%20support.smbgrid.com." target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] xl:text-sm font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy hover:shadow-sm transition-colors">
+          <span>WhatsApp</span>
+        </a>
+        <button type="button" onclick="document.getElementById('kbMobileMenu').classList.toggle('hidden')" aria-label="Toggle Menu" class="sm:hidden inline-flex items-center justify-center p-2 rounded-full border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="kbMobileMenu" class="hidden sm:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-md px-4 py-3">
+      <div class="flex flex-wrap gap-2">
+        <a href="../index.html" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy transition-colors">&larr; Main Site</a>
+        <a href="https://wa.me/919493515800?text=Hi%20SmbGrid%2C%20I%20need%20help%20with%20an%20issue%20from%20support.smbgrid.com." target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy transition-colors">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Search -->
+  <section class="bg-gradient-to-b from-white via-slate-50/70 to-brand-surface pt-12 pb-10 sm:pt-16 sm:pb-12 border-b border-slate-200/70">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-4">
+        <span class="w-2 h-2 rounded-full bg-brand-mint"></span>
+        SmbGrid KB &bull; support.smbgrid.com
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-brand-navy">
+        How can we help your office today?
+      </h1>
+      <p class="mt-3 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
+        Practical setup runbooks, DNS checklists, Zoho Mail guides, and Apple &amp; Wi-Fi troubleshooting for Indian SMBs.
+      </p>
+
+      <!-- Live Search Bar -->
+      <div class="mt-7 max-w-2xl mx-auto relative">
+        <label for="kbSearch" class="sr-only">Search Knowledge Base</label>
+        <div class="relative flex items-center">
+          <svg class="w-5 h-5 text-slate-400 absolute left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            id="kbSearch"
+            type="search"
+            placeholder="Search SPF, DKIM, Zoho Mail, NIXI e-KYC, VLAN, Bonjour, iOS app..."
+            class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue text-sm sm:text-base"
+          />
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryFilters" class="mt-6 flex flex-wrap items-center justify-center gap-2">
+        <button data-cat="all" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-brand-navy text-white border border-brand-navy transition-colors">
+          All Guides
+        </button>
+        <button data-cat="dns" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:border-brand-blue transition-colors">
+          Domain &amp; DNS
+        </button>
+        <button data-cat="email" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:border-brand-blue transition-colors">
+          Zoho Mail
+        </button>
+        <button data-cat="network" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:border-brand-blue transition-colors">
+          Office Wi-Fi &amp; LAN
+        </button>
+        <button data-cat="apple" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:border-brand-blue transition-colors">
+          macOS &amp; iOS App
+        </button>
+        <button data-cat="billing" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:border-brand-blue transition-colors">
+          Billing &amp; Support
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main KB Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex items-center justify-between mb-6">
+      <p id="resultsCount" class="text-sm font-medium text-slate-500">Showing all 9 articles</p>
+      <span class="text-xs text-slate-400">Click any guide to read step-by-step instructions</span>
+    </div>
+
+    <div id="kbGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Articles rendered dynamically by script below -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
+      <p class="text-lg font-semibold text-brand-navy">No matching guides found</p>
+      <p class="mt-1 text-sm text-slate-500">Try a different keyword or reach out directly on WhatsApp for live engineering help.</p>
+      <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-full text-sm font-medium bg-brand-navy text-white hover:bg-brand-blue transition-colors">
+        Reset Search &amp; Filters
+      </button>
+    </div>
+
+    <!-- Escalation / Direct Support Banner -->
+    <section class="mt-14 rounded-3xl bg-brand-navy text-white p-8 sm:p-10 shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div>
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-brand-mint">Remote-First Engineering</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold">Still stuck or need hands-on setup?</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-200 max-w-2xl">
+          Run a free DNS &amp; Email deliverability audit, sign in to the Client Portal to track open tickets, or message our Hyderabad engineering desk on WhatsApp (Mon–Sat, 9:30 AM – 7:00 PM IST).
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href="../index.html#audit-form" class="px-5 py-3 rounded-full text-sm font-semibold bg-white text-brand-navy hover:bg-slate-100 transition-colors">
+          Free DNS &amp; Email Audit
+        </a>
+        <a href="https://wa.me/919493515800?text=Hi%20SmbGrid%2C%20I%20need%20remote%20support%20from%20the%20KB%20page." target="_blank" rel="noopener" class="px-5 py-3 rounded-full text-sm font-semibold bg-emerald-500 text-white hover:bg-emerald-600 transition-colors">
+          Chat on WhatsApp &rarr;
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-brand-mint"></span>
+          <span class="text-lg font-semibold text-white">SmbGrid KB</span>
+          <span class="text-xs font-mono text-slate-400">support.smbgrid.com</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-400">
+          Hyderabad, Telangana, India &bull; support@smbgrid.in
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-5 text-xs">
+        <a href="../index.html" class="hover:text-white transition-colors">Home</a>
+        <a href="../portal.html" class="hover:text-white transition-colors">Client Portal</a>
+        <a href="../index.html#packages" class="hover:text-white transition-colors">Packages</a>
+        <a href="https://wa.me/919493515800" target="_blank" rel="noopener" class="hover:text-white transition-colors">WhatsApp Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div id="articleModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-start justify-between gap-4 px-6 py-5 border-b border-slate-200 bg-slate-50/70">
+        <div>
+          <span id="modalCategory" class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-navy/10 text-brand-navy"></span>
+          <h3 id="modalTitle" class="mt-2 text-xl font-bold text-brand-navy"></h3>
+        </div>
+        <button onclick="closeArticle()" aria-label="Close article" class="text-slate-400 hover:text-slate-700 text-2xl leading-none font-bold px-2 py-1">&times;</button>
+      </div>
+      <div id="modalBody" class="p-6 overflow-y-auto text-sm sm:text-[15px] text-slate-700 space-y-4 leading-relaxed"></div>
+      <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs text-slate-500">Need help applying this?</span>
+        <div class="flex items-center gap-2">
+          <a href="https://wa.me/919493515800?text=Hi%20SmbGrid%2C%20I%20have%20a%20question%20about%20a%20KB%20guide." target="_blank" rel="noopener" class="px-4 py-2 rounded-full text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors">
+            Ask on WhatsApp
+          </a>
+          <button onclick="closeArticle()" class="px-4 py-2 rounded-full text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100 transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const kbArticles = [
+      {
+        id: 'spf-dkim-dmarc',
+        category: 'dns',
+        categoryLabel: 'Domain & DNS',
+        readTime: '3 min read',
+        title: 'SPF, DKIM & DMARC Checklist for 100% Inbox Delivery',
+        summary: 'Prevent your business emails from landing in Gmail or Outlook spam folders using Cloudflare DNS.',
+        keywords: 'spf dkim dmarc dns cloudflare email spam deliverability txt',
+        body: `
+          <p>Every Indian SMB domain sending business email should publish three DNS TXT records in Cloudflare:</p>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li><strong>SPF (Sender Policy Framework):</strong> Authorizes Zoho Mail (India DC) to send on your domain's behalf.<br/>
+              <code class="block mt-1 p-2.5 rounded-xl bg-slate-900 text-emerald-300 text-xs overflow-x-auto">v=spf1 include:zoho.in ~all</code>
+            </li>
+            <li><strong>DKIM (DomainKeys Identified Mail):</strong> Copy the 2048-bit TXT key from Zoho Mail Admin &rarr; Email Authentication &rarr; DKIM and add it in Cloudflare with Proxy set to <strong>DNS Only</strong>.</li>
+            <li><strong>DMARC:</strong> Start with monitoring mode (<code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">p=none</code>), then move to <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">p=quarantine</code> once reports are clean:<br/>
+              <code class="block mt-1 p-2.5 rounded-xl bg-slate-900 text-emerald-300 text-xs overflow-x-auto">v=DMARC1; p=quarantine; rua=mailto:dmarc@yourdomain.in; pct=100</code>
+            </li>
+          </ol>
+          <p class="text-xs text-slate-500">Tip: You can verify all three records live from the SmbGrid iOS app's DNS-over-HTTPS Auditor.</p>
+        `
+      },
+      {
+        id: 'nixi-ekyc',
+        category: 'dns',
+        categoryLabel: 'Domain & DNS',
+        readTime: '2 min read',
+        title: 'Mandatory NIXI .IN Domain e-KYC Verification',
+        summary: 'Complete Aadhaar/PAN DigiLocker verification within 7 days of .in registration to avoid domain suspension.',
+        keywords: 'nixi .in domain kyc digilocker aadhaar pan suspension registrar',
+        body: `
+          <p>Under NIXI regulations, all newly registered <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">.in</code> domains require registrant e-KYC within <strong>7 days</strong>.</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>Open the verification link sent by your registrar to your registrant email.</li>
+            <li>Authenticate using <strong>DigiLocker (Aadhaar + PAN)</strong> for instant approval.</li>
+            <li>Ensure your registrant name matches your PAN/company entity so future renewals or transfers never get held.</li>
+          </ul>
+          <p>If your domain shows <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">clientHold</code>, message SmbGrid on WhatsApp immediately for expedited verification help.</p>
+        `
+      },
+      {
+        id: 'zoho-mail-india',
+        category: 'email',
+        categoryLabel: 'Zoho Mail',
+        readTime: '4 min read',
+        title: 'Zoho Mail India DC (zoho.in) MX Records & Free 5-User Setup',
+        summary: 'Configure Zoho Mail Forever Free (up to 5 users, 5 GB each) with India data center MX records.',
+        keywords: 'zoho mail zoho.in mx records forever free india data center setup',
+        body: `
+          <p>SmbGrid provisions Zoho Mail on the <strong>India Data Center (zoho.in)</strong> for low latency and DPDP data residency.</p>
+          <p>Add these MX records in Cloudflare DNS (remove any old registrar MX records first):</p>
+          <div class="p-3 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs space-y-1 overflow-x-auto">
+            <div>MX &nbsp;@ &nbsp;mx.zoho.in &nbsp;&nbsp;(Priority 10)</div>
+            <div>MX &nbsp;@ &nbsp;mx2.zoho.in &nbsp;(Priority 20)</div>
+            <div>MX &nbsp;@ &nbsp;mx3.zoho.in &nbsp;(Priority 50)</div>
+          </div>
+          <p>Users can access mail via <strong>mail.zoho.in</strong> or the Zoho Mail app on iOS and macOS.</p>
+        `
+      },
+      {
+        id: 'zoho-apple-mail',
+        category: 'email',
+        categoryLabel: 'Zoho Mail',
+        readTime: '3 min read',
+        title: 'Adding Zoho Mail to Apple Mail on macOS & iPhone',
+        summary: 'Connect your @company.in mailbox to native Apple Mail using IMAP/SMTP and app-specific passwords.',
+        keywords: 'apple mail iphone macos imap smtp zoho.in app password',
+        body: `
+          <p>For teams that prefer native Apple Mail over the Zoho web/mobile app:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>Enable <strong>IMAP Access</strong> inside Zoho Mail Settings &rarr; Mail Accounts.</li>
+            <li>If 2FA/MFA is enabled (recommended), generate an <strong>App-Specific Password</strong> in Zoho Accounts.</li>
+            <li>Use <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">imappro.zoho.in</code> (Port 993, SSL) and <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">smtppro.zoho.in</code> (Port 465, SSL).</li>
+          </ul>
+        `
+      },
+      {
+        id: 'office-wifi-vlans',
+        category: 'network',
+        categoryLabel: 'Office Wi-Fi & LAN',
+        readTime: '4 min read',
+        title: 'Guest vs. Staff Wi-Fi VLAN Segmentation Best Practices',
+        summary: 'Isolate visitor phones from your office printers, NAS, and accounting machines without slowing down Wi-Fi.',
+        keywords: 'wifi vlan guest network segmentation unifi omada security printer',
+        body: `
+          <p>Never share your primary office Wi-Fi password with visitors or delivery staff. SmbGrid configures dual-SSID VLAN isolation:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Corp-WiFi (VLAN 10):</strong> WPA2/WPA3-Personal or Enterprise, full access to office printers and local NAS.</li>
+            <li><strong>Guest-WiFi (VLAN 20):</strong> Client isolation enabled, RFC1918 private LAN subnets blocked, and per-client bandwidth cap (e.g., 15 Mbps) so guests cannot saturate your fiber line.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'bonjour-printers',
+        category: 'network',
+        categoryLabel: 'Office Wi-Fi & LAN',
+        readTime: '3 min read',
+        title: 'Fixing AirPrint & Bonjour Printer Discovery Issues',
+        summary: 'Why Macs and iPhones sometimes lose sight of office printers and how mDNS reflection fixes it.',
+        keywords: 'bonjour mdns airprint printer discovery ios macos network',
+        body: `
+          <p>If your Mac or iPhone says <em>"No AirPrint Printers Found"</em> even when the printer is powered on:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>Confirm the printer and Mac/iPhone are on the same VLAN, or that <strong>mDNS / Bonjour Reflection</strong> is enabled between the Staff VLAN and Printer VLAN.</li>
+            <li>Assign a <strong>static DHCP reservation</strong> to the printer's MAC address so its IP never changes after a power cut.</li>
+            <li>Run the <strong>Bonjour LAN Scanner</strong> in the SmbGrid iOS app to verify the printer advertises <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">_ipp._tcp</code>.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'macos-onboarding',
+        category: 'apple',
+        categoryLabel: 'macOS & iOS App',
+        readTime: '3 min read',
+        title: 'New MacBook Office Onboarding & FileVault Checklist',
+        summary: 'Standardize every new office Mac with FileVault full-disk encryption, Firewall, and automated backups.',
+        keywords: 'macbook macos filevault encryption firewall time machine onboarding',
+        body: `
+          <p>Before handing a new MacBook or Mac mini to an employee, verify these 4 controls:</p>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li><strong>FileVault On:</strong> Enable full-disk encryption and store the institutional/personal recovery key securely.</li>
+            <li><strong>macOS Firewall On:</strong> Enable built-in application firewall + Stealth Mode.</li>
+            <li><strong>Standard User Account:</strong> Keep a separate local IT admin account and give daily users a Standard account.</li>
+            <li><strong>Automatic Updates:</strong> Enable automatic security responses and system file updates.</li>
+          </ol>
+        `
+      },
+      {
+        id: 'ios-app-diagnostics',
+        category: 'apple',
+        categoryLabel: 'macOS & iOS App',
+        readTime: '3 min read',
+        title: 'Using SmbGrid iOS App Diagnostics & Account Deletion',
+        summary: 'Run on-device Wi-Fi, Bonjour, and DoH DNS checks—or manage your account data under Settings.',
+        keywords: 'ios app in.smbgrid.app nwpathmonitor doh diagnostics delete account',
+        body: `
+          <p>The SmbGrid iOS app (<code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">in.smbgrid.app</code>) runs native on-device checks:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Live Network Monitor:</strong> Detects Wi-Fi vs. Cellular path, IPv4/IPv6 status, and gateway reachability.</li>
+            <li><strong>DoH Auditor:</strong> Queries Cloudflare <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">1.1.1.1</code> for your domain's MX, SPF, and DMARC health.</li>
+            <li><strong>Account &amp; Data Deletion:</strong> Open <strong>Settings &rarr; Account &rarr; Delete Account</strong> inside the app for immediate permanent erasure, or email <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">privacy@smbgrid.in</code>.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'billing-sla',
+        category: 'billing',
+        categoryLabel: 'Billing & Support',
+        readTime: '2 min read',
+        title: 'Razorpay Payment Links, Non-GST Invoicing & Support Hours',
+        summary: 'How SmbGrid billing works for Indian SMBs, payment methods (UPI/NEFT/Cards), and SLA response times.',
+        keywords: 'razorpay billing invoice non-gst upi neft support hours sla',
+        body: `
+          <p>SmbGrid issues clean net-INR invoices with instant Razorpay Payment Links supporting UPI, NetBanking, NEFT/IMPS, and corporate cards.</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Support Hours:</strong> Monday – Saturday, 9:30 AM – 7:00 PM IST.</li>
+            <li><strong>Channels:</strong> WhatsApp Business (<code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">+91 94935 15800</code>), Email (<code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">support@smbgrid.in</code>), and Client Portal.</li>
+            <li><strong>Remote Access:</strong> Scheduled via Apple Screen Sharing, AnyDesk, or RustDesk with explicit user approval for every session.</li>
+          </ul>
+        `
+      }
+    ];
+
+    let activeCategory = 'all';
+    const searchInput = document.getElementById('kbSearch');
+    const kbGrid = document.getElementById('kbGrid');
+    const emptyState = document.getElementById('emptyState');
+    const resultsCount = document.getElementById('resultsCount');
+    const catButtons = document.querySelectorAll('.cat-pill');
+
+    function renderArticles() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = kbArticles.filter((article) => {
+        const matchesCat = activeCategory === 'all' || article.category === activeCategory;
+        const matchesQuery = !query ||
+          article.title.toLowerCase().includes(query) ||
+          article.summary.toLowerCase().includes(query) ||
+          article.keywords.toLowerCase().includes(query) ||
+          article.categoryLabel.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      resultsCount.textContent = filtered.length === kbArticles.length
+        ? `Showing all ${filtered.length} articles`
+        : `Showing ${filtered.length} of ${kbArticles.length} articles`;
+
+      if (filtered.length === 0) {
+        kbGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      kbGrid.innerHTML = filtered.map((article) => `
+        <article
+          onclick="openArticle('${article.id}')"
+          class="apple-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between"
+          tabindex="0"
+          role="button"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openArticle('${article.id}');}"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-brand-navy">
+                ${article.categoryLabel}
+              </span>
+              <span class="text-xs text-slate-400">${article.readTime}</span>
+            </div>
+            <h3 class="text-lg font-bold text-brand-navy leading-snug">${article.title}</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">${article.summary}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-brand-blue">
+            <span>Read guide</span>
+            <span>&rarr;</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openArticle(id) {
+      const article = kbArticles.find((a) => a.id === id);
+      if (!article) return;
+      document.getElementById('modalCategory').textContent = `${article.categoryLabel} • ${article.readTime}`;
+      document.getElementById('modalTitle').textContent = article.title;
+      document.getElementById('modalBody').innerHTML = article.body;
+      document.getElementById('articleModal').classList.remove('hidden');
+    }
+
+    function closeArticle() {
+      document.getElementById('articleModal').classList.add('hidden');
+    }
+
+    function resetFilters() {
+      activeCategory = 'all';
+      searchInput.value = '';
+      updateCategoryPills();
+      renderArticles();
+    }
+
+    function updateCategoryPills() {
+      catButtons.forEach((btn) => {
+        if (btn.dataset.cat === activeCategory) {
+          btn.className = 'cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-brand-navy text-white border border-brand-navy transition-colors';
+        } else {
+          btn.className = 'cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:border-brand-blue transition-colors';
+        }
+      });
+    }
+
+    catButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        updateCategoryPills();
+        renderArticles();
+      });
+    });
+
+    searchInput.addEventListener('input', renderArticles);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeArticle();
+    });
+
+    renderArticles();
+  </script>
+</body>
+</html>

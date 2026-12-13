@@ -50,14 +50,14 @@
     }
   </style>
 </head>
-<body class="bg-brand-surface text-slate-900 antialiased selection:bg-brand-blue selection:text-white">
+<body class="bg-brand-surface text-slate-900 antialiased overflow-x-hidden selection:bg-brand-blue selection:text-white">
 
   <!-- Sticky Navigation Bar -->
   <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <!-- Connective Grid Brand Lockup -->
-      <a href="#" class="flex items-center gap-3 group shrink-0" aria-label="SmbGrid Home">
-        <svg class="w-10 h-10 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0" aria-label="SmbGrid Home">
+        <svg class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="4" y="4" width="56" height="56" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2.5"/>
           <line x1="18" y1="18" x2="46" y2="18" stroke="#CBD5E1" stroke-width="2.2"/>
           <line x1="18" y1="32" x2="46" y2="32" stroke="#CBD5E1" stroke-width="2.2"/>
@@ -76,32 +76,68 @@
           <circle cx="46" cy="46" r="4.2" fill="#1E4976"/>
         </svg>
         <div class="leading-tight whitespace-nowrap">
-          <span class="block text-xl font-semibold tracking-tight text-brand-navy">SmbGrid</span>
-          <span class="block text-[10px] font-medium tracking-wider uppercase text-slate-500">IT Infrastructure Solutions</span>
+          <span class="block text-lg sm:text-xl font-semibold tracking-tight text-brand-navy">SmbGrid</span>
+          <span class="block text-[9px] sm:text-[10px] font-medium tracking-wider uppercase text-slate-500">IT Infrastructure Solutions</span>
         </div>
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] xl:text-sm font-medium text-slate-600">
-        <a href="#solutions" class="whitespace-nowrap hover:text-brand-navy transition-colors">Solutions</a>
-        <a href="#macos-stack" class="whitespace-nowrap hover:text-brand-navy transition-colors">macOS Stack</a>
-        <a href="#ios-stack" class="whitespace-nowrap hover:text-brand-navy transition-colors">iOS Stack</a>
-        <a href="#calculator" class="whitespace-nowrap hover:text-brand-navy transition-colors">Email Pricing</a>
-        <a href="#packages" class="whitespace-nowrap hover:text-brand-navy transition-colors">Packages</a>
+      <nav class="hidden lg:flex items-center gap-1.5 xl:gap-2">
+        <a href="#solutions" class="inline-flex items-center whitespace-nowrap px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full text-xs xl:text-[13px] font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy hover:shadow-sm transition-colors">Solutions</a>
+        <a href="#macos-stack" class="inline-flex items-center whitespace-nowrap px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full text-xs xl:text-[13px] font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy hover:shadow-sm transition-colors">macOS Stack</a>
+        <a href="#ios-stack" class="inline-flex items-center whitespace-nowrap px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full text-xs xl:text-[13px] font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy hover:shadow-sm transition-colors">iOS Stack</a>
+        <a href="#calculator" class="inline-flex items-center whitespace-nowrap px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full text-xs xl:text-[13px] font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy hover:shadow-sm transition-colors">Email Pricing</a>
+        <a href="#packages" class="inline-flex items-center whitespace-nowrap px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full text-xs xl:text-[13px] font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy hover:shadow-sm transition-colors">Packages</a>
       </nav>
 
       <!-- Header CTA -->
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <a href="./portal.html" class="inline-flex items-center whitespace-nowrap px-3.5 py-2 rounded-full text-[13px] xl:text-sm font-medium border border-slate-300 text-brand-navy bg-white hover:border-brand-navy transition-colors">
+      <div class="flex items-center gap-1.5 xl:gap-2 shrink-0">
+        <a href="./portal.html" class="inline-flex items-center whitespace-nowrap px-3 xl:px-3.5 py-1.5 xl:py-2 rounded-full text-xs xl:text-[13px] font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy hover:shadow-sm transition-colors">
           Login / Register
         </a>
-        <a href="#audit-form" class="hidden sm:inline-flex items-center whitespace-nowrap px-3.5 xl:px-4 py-2 rounded-full text-[13px] xl:text-sm font-medium bg-brand-navy text-white hover:bg-brand-blue transition-colors shadow-sm">
+        <a href="#audit-form" class="hidden md:inline-flex items-center whitespace-nowrap px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full text-xs xl:text-[13px] font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy hover:shadow-sm transition-colors">
           Free DNS &amp; Email Audit
         </a>
+        <a href="./support/" class="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full text-xs xl:text-[13px] font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy hover:shadow-sm transition-colors">
+          <svg class="w-4 h-4 text-current shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>SmbGrid KB</span>
+        </a>
         <!-- Replace 91XXXXXXXXXX with your WhatsApp Business number -->
-        <a href="https://wa.me/919493515800?text=Hi%20SmbGrid%2C%20I%20would%20like%20help%20with%20our%20office%20IT%20infrastructure." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 rounded-full text-[13px] xl:text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shadow-sm">
+        <a href="https://wa.me/919493515800?text=Hi%20SmbGrid%2C%20I%20would%20like%20help%20with%20our%20office%20IT%20infrastructure." target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap px-3 xl:px-3.5 py-1.5 xl:py-2 rounded-full text-xs xl:text-[13px] font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy hover:shadow-sm transition-colors">
           <span>WhatsApp</span>
         </a>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" aria-label="Toggle Menu" class="lg:hidden inline-flex items-center justify-center p-2 rounded-full border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-md px-4 py-4">
+      <div class="flex flex-wrap gap-2">
+        <a href="#solutions" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy transition-colors">Solutions</a>
+        <a href="#macos-stack" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy transition-colors">macOS Stack</a>
+        <a href="#ios-stack" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy transition-colors">iOS Stack</a>
+        <a href="#calculator" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy transition-colors">Email Pricing</a>
+        <a href="#packages" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy transition-colors">Packages</a>
+        <a href="./portal.html" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy transition-colors">Login / Register</a>
+        <a href="#audit-form" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy transition-colors">Free DNS &amp; Email Audit</a>
+        <a href="./support/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy transition-colors">
+          <svg class="w-3.5 h-3.5 text-current shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>SmbGrid KB</span>
+        </a>
+        <a href="https://wa.me/919493515800?text=Hi%20SmbGrid%2C%20I%20would%20like%20help%20with%20our%20office%20IT%20infrastructure." target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300 text-brand-navy bg-white hover:bg-brand-navy hover:text-white hover:border-brand-navy transition-colors">WhatsApp</a>
       </div>
     </div>
   </header>
