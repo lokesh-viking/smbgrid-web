@@ -210,9 +210,10 @@
             <div>
               <h3 class="text-lg font-bold text-slate-900">Welcome to SmbGrid!</h3>
               <p id="welcomeEmailText" class="mt-1 text-xs text-slate-600"></p>
-              <div id="welcomeRoleWrap" class="mt-2 flex items-center justify-center gap-1.5 text-xs">
+              <div id="welcomeRoleWrap" class="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs">
                 <span class="text-slate-500">User Type:</span>
                 <span id="welcomeRoleBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-navy/10 text-brand-navy">User</span>
+                <span id="whatsappVerifyBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">WhatsApp Pending</span>
               </div>
             </div>
             <div class="rounded-xl bg-brand-surface border border-slate-200/80 p-4 text-left text-xs text-slate-600 space-y-1.5">
@@ -222,7 +223,7 @@
               <p>&bull; Pure macOS &amp; iOS Remote IT Support</p>
             </div>
             <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-              <a href="./support/" class="flex-1 py-2.5 px-4 rounded-lg text-xs font-semibold bg-brand-navy text-white hover:bg-brand-blue transition-colors">
+              <a id="openKbBtn" href="./support/" class="flex-1 py-2.5 px-4 rounded-lg text-xs font-semibold bg-brand-navy text-white hover:bg-brand-blue transition-colors">
                 Open SmbGrid KB &rarr;
               </a>
               <a href="./index.html#audit-form" class="py-2.5 px-4 rounded-lg text-xs font-semibold border border-slate-200 text-brand-navy hover:bg-slate-50 transition-colors">
@@ -231,6 +232,35 @@
               <button id="signOutBtn" type="button" class="py-2.5 px-4 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
                 Sign Out
               </button>
+            </div>
+
+            <!-- Mandatory WhatsApp OTP Verification Panel -->
+            <div id="whatsappVerifyPanel" class="hidden pt-4 border-t border-slate-200 text-left space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800">Mandatory WhatsApp OTP Verification</h4>
+                <span class="text-[11px] font-medium text-amber-700">Required for portal_signup</span>
+              </div>
+              <div class="space-y-2.5 bg-amber-50/60 border border-amber-200 rounded-xl p-3.5">
+                <p class="text-[11px] text-slate-700 leading-relaxed">
+                  Verify your WhatsApp number to unlock <strong>SmbGrid KB</strong> and full portal access.
+                </p>
+                <div class="flex gap-2">
+                  <div class="flex flex-1">
+                    <span class="inline-flex items-center px-2.5 rounded-l-lg border border-r-0 border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">+91</span>
+                    <input id="waVerifyPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit WhatsApp number" class="w-full px-3 py-2 rounded-r-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+                  </div>
+                  <button id="sendWaOtpBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shrink-0">
+                    Send WhatsApp OTP
+                  </button>
+                </div>
+                <div id="waOtpCodeRow" class="hidden flex gap-2">
+                  <input id="waVerifyOtpInput" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit WhatsApp OTP" class="flex-1 px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs font-mono tracking-[0.2em] text-slate-900 placeholder:tracking-normal placeholder:font-sans focus:border-brand-blue focus:outline-none" />
+                  <button id="verifyWaOtpBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-brand-navy text-white hover:bg-brand-blue transition-colors shrink-0">
+                    Verify WhatsApp
+                  </button>
+                </div>
+                <p id="waVerifyStatus" class="hidden text-[11px] leading-relaxed"></p>
+              </div>
             </div>
 
             <!-- User Profile Details (Display Name, Valid Mobile/Work Email, Work Experience, Age) -->
@@ -355,6 +385,15 @@
     const welcomePanel = document.getElementById('welcomePanel');
     const welcomeEmailText = document.getElementById('welcomeEmailText');
     const welcomeRoleBadge = document.getElementById('welcomeRoleBadge');
+    const whatsappVerifyBadge = document.getElementById('whatsappVerifyBadge');
+    const openKbBtn = document.getElementById('openKbBtn');
+    const whatsappVerifyPanel = document.getElementById('whatsappVerifyPanel');
+    const waVerifyPhone = document.getElementById('waVerifyPhone');
+    const sendWaOtpBtn = document.getElementById('sendWaOtpBtn');
+    const waOtpCodeRow = document.getElementById('waOtpCodeRow');
+    const waVerifyOtpInput = document.getElementById('waVerifyOtpInput');
+    const verifyWaOtpBtn = document.getElementById('verifyWaOtpBtn');
+    const waVerifyStatus = document.getElementById('waVerifyStatus');
     const userProfileForm = document.getElementById('userProfileForm');
     const profileCompleteBadge = document.getElementById('profileCompleteBadge');
     const profileDisplayName = document.getElementById('profileDisplayName');
@@ -443,7 +482,7 @@
       const fallbackRole = normalizedEmail === SUPER_ADMIN_EMAIL ? 'super_admin' : 'user';
       if (!accessToken || !hasSupabaseConfig()) return { role: fallbackRole };
       try {
-        const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/portal_users?email=eq.${encodeURIComponent(normalizedEmail)}&select=email,full_name,mobile_number,work_email,work_experience_years,age,role`, {
+        const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/portal_users?email=eq.${encodeURIComponent(normalizedEmail)}&select=email,full_name,mobile_number,work_email,work_experience_years,age,whatsapp_verified,role`, {
           headers: {
             'apikey': SUPABASE_CONFIG.anonKey,
             'Authorization': `Bearer ${accessToken}`
@@ -494,7 +533,7 @@
       if (!accessToken || !hasSupabaseConfig()) return;
       portalUsersList.innerHTML = '<div class="text-[11px] text-slate-400">Loading accounts...</div>';
       try {
-        const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/portal_users?select=id,email,full_name,mobile_number,work_email,work_experience_years,age,role,created_by,created_at&order=created_at.desc`, {
+        const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/portal_users?select=id,email,full_name,mobile_number,work_email,work_experience_years,age,whatsapp_verified,role,created_by,created_at&order=created_at.desc`, {
           headers: {
             'apikey': SUPABASE_CONFIG.anonKey,
             'Authorization': `Bearer ${accessToken}`
@@ -521,6 +560,7 @@
             u.work_email,
             u.work_experience_years != null ? `${u.work_experience_years}y exp` : '',
             u.age != null ? `Age ${u.age}` : '',
+            u.whatsapp_verified ? 'WA Verified' : 'WA Pending',
             dateStr
           ].filter(Boolean);
           return `
@@ -575,8 +615,24 @@
 
       const profile = await fetchPortalProfile(email, accessToken);
       const role = profile.role || 'user';
+      const isWaVerified = role === 'super_admin' || Boolean(profile.whatsapp_verified);
       formatRoleBadge(role);
       populateProfileForm(profile);
+
+      if (isWaVerified) {
+        whatsappVerifyBadge.textContent = 'WhatsApp Verified';
+        whatsappVerifyBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200';
+        whatsappVerifyPanel.classList.add('hidden');
+        openKbBtn.classList.remove('pointer-events-none', 'opacity-50');
+        openKbBtn.removeAttribute('aria-disabled');
+      } else {
+        whatsappVerifyBadge.textContent = 'WhatsApp OTP Required';
+        whatsappVerifyBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200';
+        whatsappVerifyPanel.classList.remove('hidden');
+        waVerifyPhone.value = (profile.mobile_number || '').replace(/^\+91/, '');
+        openKbBtn.classList.add('pointer-events-none', 'opacity-50');
+        openKbBtn.setAttribute('aria-disabled', 'true');
+      }
 
       if (role === 'super_admin') {
         superAdminPanel.classList.remove('hidden');
@@ -584,6 +640,7 @@
       } else {
         superAdminPanel.classList.add('hidden');
       }
+      return isWaVerified;
     }
 
     function resetOtpStep() {
@@ -779,11 +836,12 @@
         }
 
         saveSession(authData, email);
-        if (redirectTarget === 'support') {
+        const signedInEmail = authData.user?.email || email;
+        const waOk = await showWelcome(signedInEmail, authData.access_token);
+        if (redirectTarget === 'support' && waOk) {
           window.location.replace('./support/');
           return;
         }
-        await showWelcome(authData.user?.email || email, authData.access_token);
       } catch (err) {
         showStatus(err.message || 'Email OTP verification failed.', true);
       } finally {
@@ -840,11 +898,11 @@
           return;
         }
 
-        if (redirectTarget === 'support') {
+        const waOk = await showWelcome(session.user?.email || session.email || '', session.access_token);
+        if (redirectTarget === 'support' && waOk) {
           window.location.replace('./support/');
           return;
         }
-        await showWelcome(session.user?.email || session.email || '', session.access_token);
       } catch {
         // Keep login form usable if offline
       }
@@ -877,7 +935,7 @@
         return;
       }
       const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const header = ['email', 'display_name', 'mobile_number', 'work_email', 'work_experience_years', 'age', 'role', 'created_by', 'created_at'];
+      const header = ['email', 'display_name', 'mobile_number', 'work_email', 'work_experience_years', 'age', 'whatsapp_verified', 'role', 'created_by', 'created_at'];
       const lines = [
         header.join(','),
         ...cachedPortalUsers.map((u) => [
@@ -887,6 +945,7 @@
           csvEscape(u.work_email || ''),
           csvEscape(u.work_experience_years ?? ''),
           csvEscape(u.age ?? ''),
+          csvEscape(u.whatsapp_verified ? 'Yes' : 'No'),
           csvEscape(ROLE_LABELS[u.role] || u.role || 'User'),
           csvEscape(u.created_by || ''),
           csvEscape(u.created_at || '')
@@ -902,6 +961,103 @@
       a.remove();
       URL.revokeObjectURL(url);
       showAdminStatus(`Exported ${cachedPortalUsers.length} portal account(s) to CSV.`);
+    });
+
+    function showWaStatus(msg, isError = false) {
+      waVerifyStatus.textContent = msg;
+      waVerifyStatus.className = isError
+        ? 'text-[11px] leading-relaxed text-rose-700'
+        : 'text-[11px] leading-relaxed text-emerald-700';
+      waVerifyStatus.classList.remove('hidden');
+    }
+
+    waVerifyPhone.addEventListener('input', () => {
+      waVerifyPhone.value = waVerifyPhone.value.replace(/\D/g, '').slice(0, 10);
+    });
+
+    waVerifyOtpInput.addEventListener('input', () => {
+      waVerifyOtpInput.value = waVerifyOtpInput.value.replace(/\D/g, '').slice(0, 6);
+    });
+
+    sendWaOtpBtn.addEventListener('click', async () => {
+      waVerifyStatus.classList.add('hidden');
+      const phone = waVerifyPhone.value.trim();
+      if (!isValidMobile(phone)) {
+        showWaStatus('Enter a valid 10-digit Indian WhatsApp number.', true);
+        return;
+      }
+      const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+      let session;
+      try { session = raw ? JSON.parse(raw) : null; } catch { session = null; }
+      if (!session?.access_token) {
+        showWaStatus('Session expired. Please sign in again.', true);
+        return;
+      }
+      sendWaOtpBtn.disabled = true;
+      sendWaOtpBtn.textContent = 'Sending...';
+      try {
+        const res = await fetch(`${SUPABASE_CONFIG.url}/functions/v1/whatsapp-otp`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_CONFIG.anonKey,
+            'Authorization': `Bearer ${session.access_token}`
+          },
+          body: JSON.stringify({ action: 'send', phone })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Could not send WhatsApp OTP.');
+        waOtpCodeRow.classList.remove('hidden');
+        waVerifyOtpInput.focus();
+        showWaStatus(`Sent 6-digit WhatsApp OTP to +91${phone}. Valid for 120 seconds.`);
+      } catch (err) {
+        showWaStatus(err.message || 'Failed to send WhatsApp OTP.', true);
+      } finally {
+        sendWaOtpBtn.disabled = false;
+        sendWaOtpBtn.textContent = 'Send WhatsApp OTP';
+      }
+    });
+
+    verifyWaOtpBtn.addEventListener('click', async () => {
+      waVerifyStatus.classList.add('hidden');
+      const phone = waVerifyPhone.value.trim();
+      const otp = waVerifyOtpInput.value.trim();
+      if (!isValidMobile(phone) || !/^\d{6}$/.test(otp)) {
+        showWaStatus('Enter your 10-digit number and 6-digit WhatsApp OTP.', true);
+        return;
+      }
+      const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+      let session;
+      try { session = raw ? JSON.parse(raw) : null; } catch { session = null; }
+      if (!session?.access_token) {
+        showWaStatus('Session expired. Please sign in again.', true);
+        return;
+      }
+      verifyWaOtpBtn.disabled = true;
+      verifyWaOtpBtn.textContent = 'Verifying...';
+      try {
+        const res = await fetch(`${SUPABASE_CONFIG.url}/functions/v1/whatsapp-otp`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_CONFIG.anonKey,
+            'Authorization': `Bearer ${session.access_token}`
+          },
+          body: JSON.stringify({ action: 'verify', phone, otp })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Invalid or expired WhatsApp OTP.');
+        showWaStatus('WhatsApp verified! Unlocking portal...');
+        const waOk = await showWelcome(session.email, session.access_token);
+        if (redirectTarget === 'support' && waOk) {
+          window.location.replace('./support/');
+        }
+      } catch (err) {
+        showWaStatus(err.message || 'WhatsApp verification failed.', true);
+      } finally {
+        verifyWaOtpBtn.disabled = false;
+        verifyWaOtpBtn.textContent = 'Verify WhatsApp';
+      }
     });
 
     userProfileForm.addEventListener('submit', async (e) => {

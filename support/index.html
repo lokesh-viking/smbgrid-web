@@ -673,7 +673,32 @@
         }
 
         const verifiedEmail = userData?.email || session.email || '';
-        if (verifiedEmail && kbUserEmail) {
+        if (!verifiedEmail) {
+          redirectToPortal();
+          return;
+        }
+
+        if (verifiedEmail.toLowerCase() !== 'lokeshskumar@gmail.com') {
+          const roleRes = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/portal_users?email=eq.${encodeURIComponent(verifiedEmail.toLowerCase())}&select=role,whatsapp_verified`, {
+            headers: {
+              'apikey': SUPABASE_CONFIG.anonKey,
+              'Authorization': `Bearer ${session.access_token}`
+            }
+          });
+          if (!roleRes.ok) {
+            redirectToPortal();
+            return;
+          }
+          const rows = await roleRes.json().catch(() => []);
+          const row = rows?.[0];
+          if (!row || (row.role !== 'super_admin' && !row.whatsapp_verified)) {
+            authGateText.textContent = 'WhatsApp OTP verification required. Redirecting to Client Portal...';
+            window.location.replace('../portal.html?redirect=support');
+            return;
+          }
+        }
+
+        if (kbUserEmail) {
           kbUserEmail.textContent = verifiedEmail;
         }
         authGate.classList.add('hidden');
