@@ -179,7 +179,7 @@
           Domain &amp; DNS
         </button>
         <button data-cat="email" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:border-brand-blue transition-colors">
-          Zoho Mail
+          Business Email
         </button>
         <button data-cat="network" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:border-brand-blue transition-colors">
           Office Wi-Fi &amp; LAN
@@ -360,29 +360,66 @@
         `
       },
       {
-        id: 'google-workspace-mx',
+        id: 'gmail-google-workspace',
         category: 'email',
-        categoryLabel: 'Google Mail',
+        categoryLabel: 'Gmail',
         readTime: '4 min read',
-        title: 'google.com MX Records & Free 5-User Setup',
-        summary: 'Configure Google Workspace MX & SPF records in Cloudflare DNS, plus ₹0 5-user alternatives using Cloudflare Email Routing or Zoho Mail.',
-        keywords: 'google.com gmail workspace mx records smtp.google.com spf free 5 user setup cloudflare email routing',
+        title: 'Google Workspace (Gmail) MX Records & SPF/DKIM Setup',
+        summary: 'Connect your @company.in domain to Google Workspace Gmail with Cloudflare MX, SPF, and DKIM records.',
+        keywords: 'gmail google workspace mx records spf dkim cloudflare imap smtp',
         body: `
-          <p>For domains using <strong>Google Workspace (google.com)</strong>, add the following MX and SPF records in Cloudflare DNS (remove conflicting MX records first):</p>
+          <p>For teams using <strong>Google Workspace (Gmail)</strong> on a custom domain, publish this MX record in Cloudflare DNS (remove any old registrar or Zoho MX records first):</p>
           <div class="p-3 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs space-y-1 overflow-x-auto">
-            <div>MX &nbsp;@ &nbsp;smtp.google.com &nbsp;(Priority 1)</div>
+            <div>MX &nbsp;@ &nbsp;SMTP.GOOGLE.COM &nbsp;(Priority 1)</div>
           </div>
-          <p class="text-xs text-slate-500">Legacy Google Workspace accounts can also use <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">aspmx.l.google.com</code> (Priority 1) with <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">alt1–alt4.aspmx.l.google.com</code> (Priorities 5/10).</p>
-          <p>Publish this SPF TXT record so Gmail sends pass authentication:</p>
-          <code class="block p-2.5 rounded-xl bg-slate-900 text-emerald-300 text-xs overflow-x-auto">v=spf1 include:_spf.google.com ~all</code>
-          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1.5">
-            <div class="font-semibold">About Free 5-User Setup on Google:</div>
-            <p>Google Workspace no longer offers a forever-free custom-domain plan (14-day trial only; Business Starter is billed per user/month). For a <strong>&#8377;0 5-user custom-domain setup</strong>:</p>
-            <ul class="list-disc pl-4 space-y-1">
-              <li><strong>Option A (Cloudflare Email Routing + Gmail):</strong> Forward up to 5 custom addresses (<code class="px-1 py-0.5 rounded bg-white text-[11px]">name@yourcompany.in</code>) to existing <code class="px-1 py-0.5 rounded bg-white text-[11px]">@gmail.com</code> inboxes for free.</li>
-              <li><strong>Option B (Zoho Mail Forever Free):</strong> Full custom-domain IMAP/SMTP &amp; webmail for up to 5 users (5 GB/user) at &#8377;0.</li>
-            </ul>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>SPF Record:</strong> Publish <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">v=spf1 include:_spf.google.com ~all</code> as a TXT record at <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">@</code>.</li>
+            <li><strong>DKIM:</strong> Generate a 2048-bit key in <strong>Google Admin Console &rarr; Apps &rarr; Google Workspace &rarr; Gmail &rarr; Authenticate email</strong> and add the TXT record in Cloudflare (DNS Only).</li>
+            <li><strong>macOS &amp; iPhone:</strong> Sign in with Google OAuth directly in Apple Mail or the Gmail app (or use <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">imap.gmail.com</code>:993 / <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">smtp.gmail.com</code>:465 with an App Password if 2SV is on).</li>
+          </ul>
+        `
+      },
+      {
+        id: 'yahoo-mail-imap-smtp',
+        category: 'email',
+        categoryLabel: 'Yahoo Mail',
+        readTime: '3 min read',
+        title: 'Yahoo Mail IMAP, SMTP & App Password Setup',
+        summary: 'Configure Yahoo Mail on Apple Mail (macOS & iPhone) using SSL/TLS ports and a Yahoo App Password.',
+        keywords: 'yahoo mail imap smtp app password apple mail iphone macos ssl',
+        body: `
+          <p>Yahoo Mail blocks standard account passwords on third-party mail clients. Follow these steps to connect it cleanly on macOS or iOS:</p>
+          <div class="p-3 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs space-y-1 overflow-x-auto">
+            <div>IMAP: imap.mail.yahoo.com &nbsp;(Port 993, SSL/TLS)</div>
+            <div>SMTP: smtp.mail.yahoo.com &nbsp;(Port 465, SSL/TLS)</div>
           </div>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>Open <strong>Yahoo Account Info &rarr; Account Security &rarr; Generate app password</strong> and name it <em>Apple Mail</em>.</li>
+            <li>Use your full <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">@yahoo.com</code> / <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">@yahoo.in</code> address as the username and the generated App Password when adding the account.</li>
+            <li><strong>Upgrading to @company.in?</strong> SmbGrid can auto-forward or IMAP-migrate your legacy Yahoo inbox into Zoho Mail India DC (<code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">zoho.in</code>) with zero lost threads.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'rediffmail-pro-mx-imap',
+        category: 'email',
+        categoryLabel: 'Rediffmail',
+        readTime: '3 min read',
+        title: 'Rediffmail Pro MX Records & Apple Mail IMAP/SMTP Setup',
+        summary: 'Configure Rediffmail Pro (@company.in) DNS records, macOS/iPhone mail access, and migration checklist.',
+        keywords: 'rediffmail rediff mail pro mx records imap pop3 smtp apple mail',
+        body: `
+          <p>For Indian SMBs running <strong>Rediffmail Pro</strong> on a custom domain, verify your Cloudflare DNS MX and client settings:</p>
+          <div class="p-3 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs space-y-1 overflow-x-auto">
+            <div>MX &nbsp;&nbsp;&nbsp;@ &nbsp;mx.rediffmailpro.com &nbsp;(Priority 10)</div>
+            <div>IMAP: imap.rediffmailpro.com &nbsp;(Port 993, SSL)</div>
+            <div>SMTP: smtp.rediffmailpro.com &nbsp;(Port 465, SSL)</div>
+          </div>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>Enable <strong>IMAP/POP3 access</strong> from your Rediffmail Pro Admin panel if Apple Mail fails to authenticate.</li>
+            <li>Publish an SPF TXT record authorizing Rediffmail Pro servers alongside DMARC (<code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">p=none</code> while testing).</li>
+            <li><strong>Zero-downtime migration:</strong> Ready to move from Rediffmail Pro to Zoho Mail or Google Workspace? SmbGrid syncs existing mailboxes via IMAP before cutting over MX records.</li>
+          </ul>
         `
       },
       {
