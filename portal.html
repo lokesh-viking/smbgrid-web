@@ -309,17 +309,30 @@
                 <h4 class="text-xs font-bold uppercase tracking-wider text-brand-navy">Super Admin &bull; Create Admin / User</h4>
               </div>
               <form id="createPortalUserForm" class="space-y-2.5 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <input id="newUserEmail" type="email" required placeholder="member@company.in" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
-                  <input id="newUserName" type="text" placeholder="Full name (optional)" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <input id="newUserName" type="text" placeholder="Display name" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+                  <input id="newUserEmail" type="email" required placeholder="Login email (member@company.in)" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+                  <input id="newUserWorkEmail" type="email" placeholder="Work email (optional)" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <div class="flex">
+                    <span class="inline-flex items-center px-2 rounded-l-lg border border-r-0 border-slate-200 bg-slate-100 text-[11px] font-semibold text-slate-600">+91</span>
+                    <input id="newUserMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" class="w-full px-2.5 py-2 rounded-r-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+                  </div>
+                  <input id="newUserWorkExp" type="number" min="0" max="70" placeholder="Exp (yrs)" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+                  <input id="newUserAge" type="number" min="18" max="100" placeholder="Age (18+)" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
                   <select id="newUserRole" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-800 focus:border-brand-blue focus:outline-none">
                     <option value="user">User</option>
                     <option value="admin">Admin</option>
                   </select>
-                  <button id="createPortalUserBtn" type="submit" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold bg-brand-navy text-white hover:bg-brand-blue transition-colors">
-                    Create Account
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-700 cursor-pointer">
+                    <input id="newUserWaVerified" type="checkbox" class="rounded border-slate-300 text-brand-navy focus:ring-brand-blue" />
+                    <span>WhatsApp Verified</span>
+                  </label>
+                  <button id="createPortalUserBtn" type="submit" class="py-2 px-4 rounded-lg text-xs font-semibold bg-brand-navy text-white hover:bg-brand-blue transition-colors">
+                    Save / Create Account
                   </button>
                 </div>
                 <p id="adminActionStatus" class="hidden text-[11px] leading-relaxed"></p>
@@ -331,7 +344,7 @@
                     Export CSV
                   </button>
                 </div>
-                <div id="portalUsersList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+                <div id="portalUsersList" class="overflow-x-auto border border-slate-200 rounded-xl bg-white max-h-80 overflow-y-auto"></div>
               </div>
             </div>
           </div>
@@ -407,7 +420,12 @@
     const createPortalUserForm = document.getElementById('createPortalUserForm');
     const newUserEmail = document.getElementById('newUserEmail');
     const newUserName = document.getElementById('newUserName');
+    const newUserWorkEmail = document.getElementById('newUserWorkEmail');
+    const newUserMobile = document.getElementById('newUserMobile');
+    const newUserWorkExp = document.getElementById('newUserWorkExp');
+    const newUserAge = document.getElementById('newUserAge');
     const newUserRole = document.getElementById('newUserRole');
+    const newUserWaVerified = document.getElementById('newUserWaVerified');
     const createPortalUserBtn = document.getElementById('createPortalUserBtn');
     const adminActionStatus = document.getElementById('adminActionStatus');
     const portalUsersCount = document.getElementById('portalUsersCount');
@@ -547,35 +565,60 @@
         cachedPortalUsers = rows;
         portalUsersCount.textContent = `Portal Accounts (${rows.length})`;
         if (!rows.length) {
-          portalUsersList.innerHTML = '<div class="text-[11px] text-slate-400">No accounts created yet.</div>';
+          portalUsersList.innerHTML = '<div class="p-4 text-[11px] text-slate-400">No accounts created yet.</div>';
           return;
         }
-        portalUsersList.innerHTML = rows.map((u) => {
-          const label = ROLE_LABELS[u.role] || 'User';
-          const canDelete = u.role !== 'super_admin';
-          const dateStr = u.created_at ? new Date(u.created_at).toLocaleDateString('en-IN') : '';
-          const metaParts = [
-            u.full_name,
-            u.mobile_number,
-            u.work_email,
-            u.work_experience_years != null ? `${u.work_experience_years}y exp` : '',
-            u.age != null ? `Age ${u.age}` : '',
-            u.whatsapp_verified ? 'WA Verified' : 'WA Pending',
-            dateStr
-          ].filter(Boolean);
-          return `
-            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs">
-              <div class="min-w-0">
-                <div class="font-medium text-slate-800 truncate">${escapeHtml(u.email)}</div>
-                <div class="text-[11px] text-slate-500 truncate">${metaParts.map(escapeHtml).join(' • ')}</div>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-brand-navy">${escapeHtml(label)}</span>
-                ${canDelete ? `<button type="button" onclick="deletePortalUser('${escapeHtml(u.id)}')" class="text-[11px] text-rose-600 hover:underline">Remove</button>` : ''}
-              </div>
-            </div>
-          `;
-        }).join('');
+        portalUsersList.innerHTML = `
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-600 sticky top-0">
+              <tr>
+                <th class="px-3 py-2.5 whitespace-nowrap">Name</th>
+                <th class="px-3 py-2.5 whitespace-nowrap">Email</th>
+                <th class="px-3 py-2.5 whitespace-nowrap">Mobile</th>
+                <th class="px-3 py-2.5 whitespace-nowrap">Work Email</th>
+                <th class="px-3 py-2.5 whitespace-nowrap">Exp</th>
+                <th class="px-3 py-2.5 whitespace-nowrap">Age</th>
+                <th class="px-3 py-2.5 whitespace-nowrap">Status</th>
+                <th class="px-3 py-2.5 whitespace-nowrap">Created</th>
+                <th class="px-3 py-2.5 whitespace-nowrap text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${rows.map((u) => {
+                const label = ROLE_LABELS[u.role] || 'User';
+                const canDelete = u.role !== 'super_admin';
+                const dateStr = u.created_at ? new Date(u.created_at).toLocaleDateString('en-IN') : '-';
+                const roleBadgeClass = u.role === 'super_admin'
+                  ? 'bg-emerald-100 text-emerald-800'
+                  : (u.role === 'admin' ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-700');
+                const waBadgeClass = u.whatsapp_verified
+                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                  : 'bg-amber-50 text-amber-700 border border-amber-200';
+                return `
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="px-3 py-2 font-medium text-slate-900 whitespace-nowrap">${escapeHtml(u.full_name || '—')}</td>
+                    <td class="px-3 py-2 text-slate-700 whitespace-nowrap">${escapeHtml(u.email)}</td>
+                    <td class="px-3 py-2 text-slate-600 whitespace-nowrap">${escapeHtml(u.mobile_number || '—')}</td>
+                    <td class="px-3 py-2 text-slate-600 whitespace-nowrap">${escapeHtml(u.work_email || '—')}</td>
+                    <td class="px-3 py-2 text-slate-600 whitespace-nowrap">${u.work_experience_years != null ? `${u.work_experience_years} yrs` : '—'}</td>
+                    <td class="px-3 py-2 text-slate-600 whitespace-nowrap">${u.age != null ? escapeHtml(u.age) : '—'}</td>
+                    <td class="px-3 py-2 whitespace-nowrap">
+                      <div class="flex items-center gap-1">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${roleBadgeClass}">${escapeHtml(label)}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${waBadgeClass}">${u.whatsapp_verified ? 'WA Verified' : 'WA Pending'}</span>
+                      </div>
+                    </td>
+                    <td class="px-3 py-2 text-slate-500 whitespace-nowrap">${escapeHtml(dateStr)}</td>
+                    <td class="px-3 py-2 whitespace-nowrap text-right space-x-2">
+                      <button type="button" onclick="editPortalUser('${escapeHtml(u.email)}')" class="text-[11px] font-medium text-brand-blue hover:underline">Edit</button>
+                      ${canDelete ? `<button type="button" onclick="deletePortalUser('${escapeHtml(u.id)}')" class="text-[11px] font-medium text-rose-600 hover:underline">Remove</button>` : ''}
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
       } catch {
         portalUsersList.innerHTML = '<div class="text-[11px] text-rose-600">Could not load portal accounts.</div>';
       }
@@ -1143,18 +1186,56 @@
       profileMobile.value = profileMobile.value.replace(/\D/g, '').slice(0, 10);
     });
 
+    function editPortalUser(email) {
+      const u = cachedPortalUsers.find((row) => row.email === email);
+      if (!u) return;
+      newUserEmail.value = u.email || '';
+      newUserName.value = u.full_name || '';
+      newUserWorkEmail.value = u.work_email || '';
+      newUserMobile.value = (u.mobile_number || '').replace(/^\+91/, '');
+      newUserWorkExp.value = u.work_experience_years ?? '';
+      newUserAge.value = u.age ?? '';
+      newUserRole.value = u.role === 'admin' ? 'admin' : 'user';
+      newUserWaVerified.checked = Boolean(u.whatsapp_verified);
+      newUserName.focus();
+      showAdminStatus(`Editing ${u.email}. Update fields and click Save / Create Account.`);
+    }
+
+    newUserMobile.addEventListener('input', () => {
+      newUserMobile.value = newUserMobile.value.replace(/\D/g, '').slice(0, 10);
+    });
+
     createPortalUserForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       adminActionStatus.classList.add('hidden');
       const targetEmail = newUserEmail.value.trim().toLowerCase();
       const targetName = newUserName.value.trim();
-      const targetRole = newUserRole.value === 'admin' ? 'admin' : 'user';
+      const targetWorkEmail = newUserWorkEmail.value.trim().toLowerCase();
+      const targetMobile = newUserMobile.value.trim();
+      const targetExp = newUserWorkExp.value.trim();
+      const targetAge = newUserAge.value.trim();
+      const isTargetSuperAdmin = targetEmail === SUPER_ADMIN_EMAIL;
+      const targetRole = isTargetSuperAdmin ? 'super_admin' : (newUserRole.value === 'admin' ? 'admin' : 'user');
+      const targetWaVerified = newUserWaVerified.checked;
+
       if (!isValidEmail(targetEmail)) {
-        showAdminStatus('Please enter a valid email address.', true);
+        showAdminStatus('Please enter a valid login email address.', true);
         return;
       }
-      if (targetEmail === SUPER_ADMIN_EMAIL) {
-        showAdminStatus('Super Admin role cannot be overwritten.', true);
+      if (targetMobile && !isValidMobile(targetMobile)) {
+        showAdminStatus('Mobile number must be 10 digits.', true);
+        return;
+      }
+      if (targetWorkEmail && !isValidEmail(targetWorkEmail)) {
+        showAdminStatus('Work email format is invalid.', true);
+        return;
+      }
+      if (targetExp !== '' && !isValidExp(targetExp)) {
+        showAdminStatus('Work experience must be 0–70 years.', true);
+        return;
+      }
+      if (targetAge !== '' && !isValidAge(targetAge)) {
+        showAdminStatus('Age must be 18–100.', true);
         return;
       }
 
@@ -1180,6 +1261,12 @@
           body: JSON.stringify({
             email: targetEmail,
             full_name: targetName || null,
+            mobile_number: targetMobile ? `+91${targetMobile}` : null,
+            work_email: targetWorkEmail || null,
+            work_experience_years: targetExp !== '' ? Number(targetExp) : null,
+            age: targetAge !== '' ? Number(targetAge) : null,
+            whatsapp_verified: targetWaVerified,
+            whatsapp_verified_at: targetWaVerified ? new Date().toISOString() : null,
             role: targetRole,
             created_by: session.email || SUPER_ADMIN_EMAIL
           })
@@ -1190,14 +1277,19 @@
         }
         newUserEmail.value = '';
         newUserName.value = '';
+        newUserWorkEmail.value = '';
+        newUserMobile.value = '';
+        newUserWorkExp.value = '';
+        newUserAge.value = '';
         newUserRole.value = 'user';
-        showAdminStatus(`Saved ${targetEmail} as ${ROLE_LABELS[targetRole]}. They can now sign in via Email OTP.`);
+        newUserWaVerified.checked = false;
+        showAdminStatus(`Saved ${targetEmail} (${ROLE_LABELS[targetRole]}).`);
         await loadPortalUsers(session.access_token);
       } catch (err) {
         showAdminStatus(err.message || 'Could not create account.', true);
       } finally {
         createPortalUserBtn.disabled = false;
-        createPortalUserBtn.textContent = 'Create Account';
+        createPortalUserBtn.textContent = 'Save / Create Account';
       }
     });
 
