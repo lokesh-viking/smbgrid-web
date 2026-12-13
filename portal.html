@@ -238,8 +238,13 @@
                 <p id="adminActionStatus" class="hidden text-[11px] leading-relaxed"></p>
               </form>
               <div class="space-y-1.5">
-                <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Portal Accounts</div>
-                <div id="portalUsersList" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+                <div class="flex items-center justify-between gap-2">
+                  <div id="portalUsersCount" class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Portal Accounts</div>
+                  <button id="exportAccountsBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-semibold text-brand-navy hover:bg-brand-navy hover:text-white transition-colors">
+                    Export CSV
+                  </button>
+                </div>
+                <div id="portalUsersList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
               </div>
             </div>
           </div>
@@ -293,8 +298,12 @@
     const newUserRole = document.getElementById('newUserRole');
     const createPortalUserBtn = document.getElementById('createPortalUserBtn');
     const adminActionStatus = document.getElementById('adminActionStatus');
+    const portalUsersCount = document.getElementById('portalUsersCount');
+    const exportAccountsBtn = document.getElementById('exportAccountsBtn');
     const portalUsersList = document.getElementById('portalUsersList');
     const signOutBtn = document.getElementById('signOutBtn');
+
+    let cachedPortalUsers = [];
 
     const SUPER_ADMIN_EMAIL = 'lokeshskumar@gmail.com';
     const ROLE_LABELS = {
@@ -381,7 +390,7 @@
       if (!accessToken || !hasSupabaseConfig()) return;
       portalUsersList.innerHTML = '<div class="text-[11px] text-slate-400">Loading accounts...</div>';
       try {
-        const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/portal_users?select=id,email,full_name,role,created_at&order=created_at.desc`, {
+        const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/portal_users?select=id,email,full_name,role,created_by,created_at&order=created_at.desc`, {
           headers: {
             'apikey': SUPABASE_CONFIG.anonKey,
             'Authorization': `Bearer ${accessToken}`
@@ -392,6 +401,8 @@
           return;
         }
         const rows = await res.json().catch(() => []);
+        cachedPortalUsers = rows;
+        portalUsersCount.textContent = `Portal Accounts (${rows.length})`;
         if (!rows.length) {
           portalUsersList.innerHTML = '<div class="text-[11px] text-slate-400">No accounts created yet.</div>';
           return;
@@ -399,11 +410,12 @@
         portalUsersList.innerHTML = rows.map((u) => {
           const label = ROLE_LABELS[u.role] || 'User';
           const canDelete = u.role !== 'super_admin';
+          const dateStr = u.created_at ? new Date(u.created_at).toLocaleDateString('en-IN') : '';
           return `
             <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs">
               <div class="min-w-0">
                 <div class="font-medium text-slate-800 truncate">${escapeHtml(u.email)}</div>
-                ${u.full_name ? `<div class="text-[11px] text-slate-500 truncate">${escapeHtml(u.full_name)}</div>` : ''}
+                <div class="text-[11px] text-slate-500 truncate">${[u.full_name, dateStr].filter(Boolean).map(escapeHtml).join(' • ')}</div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-brand-navy">${escapeHtml(label)}</span>
@@ -698,6 +710,35 @@
       mode = 'login';
       renderMode();
     }
+
+    exportAccountsBtn.addEventListener('click', () => {
+      if (!cachedPortalUsers.length) {
+        showAdminStatus('No accounts available to export.', true);
+        return;
+      }
+      const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const header = ['email', 'full_name', 'role', 'created_by', 'created_at'];
+      const lines = [
+        header.join(','),
+        ...cachedPortalUsers.map((u) => [
+          csvEscape(u.email),
+          csvEscape(u.full_name || ''),
+          csvEscape(ROLE_LABELS[u.role] || u.role || 'User'),
+          csvEscape(u.created_by || ''),
+          csvEscape(u.created_at || '')
+        ].join(','))
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `smbgrid-portal-accounts-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showAdminStatus(`Exported ${cachedPortalUsers.length} portal account(s) to CSV.`);
+    });
 
     createPortalUserForm.addEventListener('submit', async (e) => {
       e.preventDefault();
