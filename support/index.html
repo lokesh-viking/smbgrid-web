@@ -360,6 +360,32 @@
         `
       },
       {
+        id: 'google-workspace-mx',
+        category: 'email',
+        categoryLabel: 'Google Mail',
+        readTime: '4 min read',
+        title: 'google.com MX Records & Free 5-User Setup',
+        summary: 'Configure Google Workspace MX & SPF records in Cloudflare DNS, plus ₹0 5-user alternatives using Cloudflare Email Routing or Zoho Mail.',
+        keywords: 'google.com gmail workspace mx records smtp.google.com spf free 5 user setup cloudflare email routing',
+        body: `
+          <p>For domains using <strong>Google Workspace (google.com)</strong>, add the following MX and SPF records in Cloudflare DNS (remove conflicting MX records first):</p>
+          <div class="p-3 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs space-y-1 overflow-x-auto">
+            <div>MX &nbsp;@ &nbsp;smtp.google.com &nbsp;(Priority 1)</div>
+          </div>
+          <p class="text-xs text-slate-500">Legacy Google Workspace accounts can also use <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">aspmx.l.google.com</code> (Priority 1) with <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">alt1–alt4.aspmx.l.google.com</code> (Priorities 5/10).</p>
+          <p>Publish this SPF TXT record so Gmail sends pass authentication:</p>
+          <code class="block p-2.5 rounded-xl bg-slate-900 text-emerald-300 text-xs overflow-x-auto">v=spf1 include:_spf.google.com ~all</code>
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1.5">
+            <div class="font-semibold">About Free 5-User Setup on Google:</div>
+            <p>Google Workspace no longer offers a forever-free custom-domain plan (14-day trial only; Business Starter is billed per user/month). For a <strong>&#8377;0 5-user custom-domain setup</strong>:</p>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><strong>Option A (Cloudflare Email Routing + Gmail):</strong> Forward up to 5 custom addresses (<code class="px-1 py-0.5 rounded bg-white text-[11px]">name@yourcompany.in</code>) to existing <code class="px-1 py-0.5 rounded bg-white text-[11px]">@gmail.com</code> inboxes for free.</li>
+              <li><strong>Option B (Zoho Mail Forever Free):</strong> Full custom-domain IMAP/SMTP &amp; webmail for up to 5 users (5 GB/user) at &#8377;0.</li>
+            </ul>
+          </div>
+        `
+      },
+      {
         id: 'office-wifi-vlans',
         category: 'network',
         categoryLabel: 'Office Wi-Fi & LAN',
