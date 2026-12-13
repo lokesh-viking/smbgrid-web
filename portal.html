@@ -400,7 +400,7 @@
 
     async function verifyEmailOtp() {
       const email = emailInput.value.trim().toLowerCase();
-      const otp = emailOtpInput.value.trim();
+      const otp = emailOtpInput.value.replace(/\s+/g, '');
 
       if (!isValidOtp(otp)) {
         showStatus('Enter the 6–8 digit OTP sent to your email.', true);
@@ -410,17 +410,32 @@
       submitBtn.disabled = true;
       submitBtn.textContent = 'Verifying...';
       try {
-        const res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/verify`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': SUPABASE_CONFIG.anonKey
-          },
-          body: JSON.stringify({ email, token: otp, type: 'email' })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(data.msg || data.error_description || 'Invalid or expired Email OTP.');
+        const primaryType = mode === 'register' ? 'signup' : 'email';
+        const fallbackType = mode === 'register' ? 'email' : 'signup';
+        const typesToTry = [primaryType, fallbackType];
+
+        let lastError = 'Invalid or expired Email OTP.';
+        let verified = false;
+
+        for (const verifyType of typesToTry) {
+          const res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/verify`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': SUPABASE_CONFIG.anonKey
+            },
+            body: JSON.stringify({ email, token: otp, type: verifyType })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            verified = true;
+            break;
+          }
+          lastError = data.msg || data.error_description || lastError;
+        }
+
+        if (!verified) {
+          throw new Error(lastError);
         }
         showWelcome(email);
       } catch (err) {
