@@ -142,17 +142,34 @@
 
           <form id="portalForm" class="space-y-4" novalidate>
             <!-- Register-Only Fields -->
-            <div id="registerFields" class="hidden space-y-4">
+            <div id="registerFields" class="hidden space-y-3.5">
               <div>
-                <label for="fullNameInput" class="block text-xs font-medium text-slate-700 mb-1.5">Name / Company</label>
-                <input id="fullNameInput" type="text" placeholder="e.g. Rajesh Sharma — Apex Traders" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
+                <label for="fullNameInput" class="block text-xs font-medium text-slate-700 mb-1.5">Display Name</label>
+                <input id="fullNameInput" type="text" placeholder="e.g. Rajesh Sharma" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
               </div>
 
-              <div>
-                <label for="mobileInput" class="block text-xs font-medium text-slate-700 mb-1.5">Mobile Number</label>
-                <div class="flex">
-                  <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">+91</span>
-                  <input id="mobileInput" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-r-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="mobileInput" class="block text-xs font-medium text-slate-700 mb-1.5">Mobile Number</label>
+                  <div class="flex">
+                    <span class="inline-flex items-center px-2.5 rounded-l-lg border border-r-0 border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">+91</span>
+                    <input id="mobileInput" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" class="w-full px-3 py-2.5 rounded-r-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
+                  </div>
+                </div>
+                <div>
+                  <label for="workEmailInput" class="block text-xs font-medium text-slate-700 mb-1.5">Work Email <span class="text-slate-400 font-normal">(or Mobile)</span></label>
+                  <input id="workEmailInput" type="email" placeholder="name@company.in" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="workExpInput" class="block text-xs font-medium text-slate-700 mb-1.5">Work Experience (Yrs)</label>
+                  <input id="workExpInput" type="number" min="0" max="70" placeholder="e.g. 5" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
+                </div>
+                <div>
+                  <label for="ageInput" class="block text-xs font-medium text-slate-700 mb-1.5">Age</label>
+                  <input id="ageInput" type="number" min="18" max="100" placeholder="e.g. 30" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
                 </div>
               </div>
             </div>
@@ -214,6 +231,46 @@
               <button id="signOutBtn" type="button" class="py-2.5 px-4 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
                 Sign Out
               </button>
+            </div>
+
+            <!-- User Profile Details (Display Name, Valid Mobile/Work Email, Work Experience, Age) -->
+            <div id="userProfilePanel" class="pt-4 border-t border-slate-200 text-left space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-brand-navy">Your Profile</h4>
+                <span id="profileCompleteBadge" class="text-[11px] font-medium text-slate-500"></span>
+              </div>
+              <form id="userProfileForm" class="space-y-2.5 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                <div>
+                  <label for="profileDisplayName" class="block text-[11px] font-medium text-slate-600 mb-1">Display Name</label>
+                  <input id="profileDisplayName" type="text" required placeholder="Your display name" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div>
+                    <label for="profileMobile" class="block text-[11px] font-medium text-slate-600 mb-1">Mobile Number</label>
+                    <input id="profileMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="profileWorkEmail" class="block text-[11px] font-medium text-slate-600 mb-1">Work Email <span class="text-slate-400">(or Mobile)</span></label>
+                    <input id="profileWorkEmail" type="email" placeholder="name@company.in" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label for="profileWorkExp" class="block text-[11px] font-medium text-slate-600 mb-1">Work Experience (Yrs)</label>
+                    <input id="profileWorkExp" type="number" min="0" max="70" required placeholder="e.g. 5" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="profileAge" class="block text-[11px] font-medium text-slate-600 mb-1">Age</label>
+                    <input id="profileAge" type="number" min="18" max="100" required placeholder="e.g. 30" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-0.5">
+                  <p id="profileSaveStatus" class="text-[11px] leading-relaxed hidden"></p>
+                  <button id="saveProfileBtn" type="submit" class="ml-auto py-1.5 px-3.5 rounded-lg text-xs font-semibold bg-brand-navy text-white hover:bg-brand-blue transition-colors">
+                    Save Profile
+                  </button>
+                </div>
+              </form>
             </div>
 
             <!-- Super Admin Panel (Only visible for lokeshskumar@gmail.com / super_admin) -->
@@ -280,6 +337,9 @@
     const registerFields = document.getElementById('registerFields');
     const fullNameInput = document.getElementById('fullNameInput');
     const mobileInput = document.getElementById('mobileInput');
+    const workEmailInput = document.getElementById('workEmailInput');
+    const workExpInput = document.getElementById('workExpInput');
+    const ageInput = document.getElementById('ageInput');
     const emailInput = document.getElementById('emailInput');
     const emailOtpGroup = document.getElementById('emailOtpGroup');
     const emailOtpInput = document.getElementById('emailOtpInput');
@@ -291,6 +351,15 @@
     const welcomePanel = document.getElementById('welcomePanel');
     const welcomeEmailText = document.getElementById('welcomeEmailText');
     const welcomeRoleBadge = document.getElementById('welcomeRoleBadge');
+    const userProfileForm = document.getElementById('userProfileForm');
+    const profileCompleteBadge = document.getElementById('profileCompleteBadge');
+    const profileDisplayName = document.getElementById('profileDisplayName');
+    const profileMobile = document.getElementById('profileMobile');
+    const profileWorkEmail = document.getElementById('profileWorkEmail');
+    const profileWorkExp = document.getElementById('profileWorkExp');
+    const profileAge = document.getElementById('profileAge');
+    const profileSaveStatus = document.getElementById('profileSaveStatus');
+    const saveProfileBtn = document.getElementById('saveProfileBtn');
     const superAdminPanel = document.getElementById('superAdminPanel');
     const createPortalUserForm = document.getElementById('createPortalUserForm');
     const newUserEmail = document.getElementById('newUserEmail');
@@ -353,23 +422,54 @@
       }
     }
 
-    async function fetchPortalRole(email, accessToken) {
+    function isValidExp(val) {
+      if (val === '' || val === null || val === undefined) return false;
+      const n = Number(val);
+      return Number.isInteger(n) && n >= 0 && n <= 70;
+    }
+
+    function isValidAge(val) {
+      if (val === '' || val === null || val === undefined) return false;
+      const n = Number(val);
+      return Number.isInteger(n) && n >= 18 && n <= 100;
+    }
+
+    async function fetchPortalProfile(email, accessToken) {
       const normalizedEmail = (email || '').trim().toLowerCase();
-      if (normalizedEmail === SUPER_ADMIN_EMAIL) return 'super_admin';
-      if (!accessToken || !hasSupabaseConfig()) return 'user';
+      const fallbackRole = normalizedEmail === SUPER_ADMIN_EMAIL ? 'super_admin' : 'user';
+      if (!accessToken || !hasSupabaseConfig()) return { role: fallbackRole };
       try {
-        const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/portal_users?email=eq.${encodeURIComponent(normalizedEmail)}&select=role`, {
+        const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/portal_users?email=eq.${encodeURIComponent(normalizedEmail)}&select=email,full_name,mobile_number,work_email,work_experience_years,age,role`, {
           headers: {
             'apikey': SUPABASE_CONFIG.anonKey,
             'Authorization': `Bearer ${accessToken}`
           }
         });
-        if (!res.ok) return 'user';
+        if (!res.ok) return { role: fallbackRole };
         const rows = await res.json().catch(() => []);
-        return rows?.[0]?.role || 'user';
+        const row = rows?.[0] || {};
+        return { ...row, role: row.role || fallbackRole };
       } catch {
-        return 'user';
+        return { role: fallbackRole };
       }
+    }
+
+    function populateProfileForm(profile) {
+      profileDisplayName.value = profile?.full_name || '';
+      profileMobile.value = (profile?.mobile_number || '').replace(/^\+91/, '');
+      profileWorkEmail.value = profile?.work_email || '';
+      profileWorkExp.value = profile?.work_experience_years ?? '';
+      profileAge.value = profile?.age ?? '';
+      const complete = Boolean(
+        (profile?.full_name || '').trim().length >= 2 &&
+        (isValidMobile(profileMobile.value) || isValidEmail(profileWorkEmail.value)) &&
+        isValidExp(profileWorkExp.value) &&
+        isValidAge(profileAge.value)
+      );
+      profileCompleteBadge.textContent = complete ? 'Verified' : 'Complete required details';
+      profileCompleteBadge.className = complete
+        ? 'text-[11px] font-semibold text-emerald-700'
+        : 'text-[11px] font-semibold text-amber-600';
     }
 
     function escapeHtml(str) {
@@ -390,7 +490,7 @@
       if (!accessToken || !hasSupabaseConfig()) return;
       portalUsersList.innerHTML = '<div class="text-[11px] text-slate-400">Loading accounts...</div>';
       try {
-        const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/portal_users?select=id,email,full_name,role,created_by,created_at&order=created_at.desc`, {
+        const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/portal_users?select=id,email,full_name,mobile_number,work_email,work_experience_years,age,role,created_by,created_at&order=created_at.desc`, {
           headers: {
             'apikey': SUPABASE_CONFIG.anonKey,
             'Authorization': `Bearer ${accessToken}`
@@ -411,11 +511,19 @@
           const label = ROLE_LABELS[u.role] || 'User';
           const canDelete = u.role !== 'super_admin';
           const dateStr = u.created_at ? new Date(u.created_at).toLocaleDateString('en-IN') : '';
+          const metaParts = [
+            u.full_name,
+            u.mobile_number,
+            u.work_email,
+            u.work_experience_years != null ? `${u.work_experience_years}y exp` : '',
+            u.age != null ? `Age ${u.age}` : '',
+            dateStr
+          ].filter(Boolean);
           return `
             <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs">
               <div class="min-w-0">
                 <div class="font-medium text-slate-800 truncate">${escapeHtml(u.email)}</div>
-                <div class="text-[11px] text-slate-500 truncate">${[u.full_name, dateStr].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+                <div class="text-[11px] text-slate-500 truncate">${metaParts.map(escapeHtml).join(' • ')}</div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-brand-navy">${escapeHtml(label)}</span>
@@ -457,8 +565,10 @@
       welcomeEmailText.textContent = `Signed in as ${email}`;
       welcomePanel.classList.remove('hidden');
 
-      const role = await fetchPortalRole(email, accessToken);
+      const profile = await fetchPortalProfile(email, accessToken);
+      const role = profile.role || 'user';
       formatRoleBadge(role);
+      populateProfileForm(profile);
 
       if (role === 'super_admin') {
         superAdminPanel.classList.remove('hidden');
@@ -474,6 +584,9 @@
       emailInput.disabled = false;
       fullNameInput.disabled = false;
       mobileInput.disabled = false;
+      workEmailInput.disabled = false;
+      workExpInput.disabled = false;
+      ageInput.disabled = false;
       emailOtpGroup.classList.add('hidden');
       renderButtonLabel();
       updateSubmitState();
@@ -489,13 +602,19 @@
 
     function updateSubmitState() {
       const hasEmail = isValidEmail(emailInput.value);
-      const hasMobile = isValidMobile(mobileInput.value);
+      const mobileVal = mobileInput.value.trim();
+      const workEmailVal = workEmailInput.value.trim();
+      const hasValidContact = (mobileVal === '' || isValidMobile(mobileVal))
+        && (workEmailVal === '' || isValidEmail(workEmailVal))
+        && (isValidMobile(mobileVal) || isValidEmail(workEmailVal));
       const hasName = fullNameInput.value.trim().length >= 2;
+      const hasExp = isValidExp(workExpInput.value.trim());
+      const hasAge = isValidAge(ageInput.value.trim());
       const hasOtp = isValidOtp(emailOtpInput.value);
 
       let valid = false;
       if (!emailOtpSent) {
-        valid = mode === 'register' ? (hasName && hasMobile && hasEmail) : hasEmail;
+        valid = mode === 'register' ? (hasName && hasValidContact && hasExp && hasAge && hasEmail) : hasEmail;
       } else {
         valid = hasOtp;
       }
@@ -536,6 +655,26 @@
         showStatus('Please enter a valid Email ID.', true);
         return;
       }
+      if (mode === 'register') {
+        const mobileVal = mobileInput.value.trim();
+        const workEmailVal = workEmailInput.value.trim().toLowerCase();
+        if (fullNameInput.value.trim().length < 2) {
+          showStatus('Please enter your Display Name.', true);
+          return;
+        }
+        if (!(isValidMobile(mobileVal) || isValidEmail(workEmailVal)) || (mobileVal && !isValidMobile(mobileVal)) || (workEmailVal && !isValidEmail(workEmailVal))) {
+          showStatus('Enter a valid 10-digit Mobile Number or Work Email.', true);
+          return;
+        }
+        if (!isValidExp(workExpInput.value.trim())) {
+          showStatus('Enter valid Work Experience in years (0–70).', true);
+          return;
+        }
+        if (!isValidAge(ageInput.value.trim())) {
+          showStatus('Enter a valid Age (18–100).', true);
+          return;
+        }
+      }
 
       if (!hasSupabaseConfig()) {
         showStatus('OTP email backend is not connected yet. Add your Supabase URL and Anon Key in portal.html (SUPABASE_CONFIG) and paste supabase/templates/email-otp.html into Supabase Email Templates.', true);
@@ -555,7 +694,13 @@
             email,
             create_user: mode === 'register',
             data: mode === 'register'
-              ? { full_name: fullNameInput.value.trim(), phone: `+91${mobileInput.value.trim()}` }
+              ? {
+                  full_name: fullNameInput.value.trim(),
+                  phone: mobileInput.value.trim() ? `+91${mobileInput.value.trim()}` : undefined,
+                  work_email: workEmailInput.value.trim().toLowerCase() || undefined,
+                  work_experience_years: Number(workExpInput.value.trim()),
+                  age: Number(ageInput.value.trim())
+                }
               : undefined
           })
         });
@@ -567,6 +712,9 @@
         emailInput.disabled = true;
         fullNameInput.disabled = true;
         mobileInput.disabled = true;
+        workEmailInput.disabled = true;
+        workExpInput.disabled = true;
+        ageInput.disabled = true;
         emailOtpGroup.classList.remove('hidden');
         emailOtpInput.focus();
         showStatus(`We sent a verification OTP to ${email}. Check Inbox or Spam.`);
@@ -717,12 +865,16 @@
         return;
       }
       const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const header = ['email', 'full_name', 'role', 'created_by', 'created_at'];
+      const header = ['email', 'display_name', 'mobile_number', 'work_email', 'work_experience_years', 'age', 'role', 'created_by', 'created_at'];
       const lines = [
         header.join(','),
         ...cachedPortalUsers.map((u) => [
           csvEscape(u.email),
           csvEscape(u.full_name || ''),
+          csvEscape(u.mobile_number || ''),
+          csvEscape(u.work_email || ''),
+          csvEscape(u.work_experience_years ?? ''),
+          csvEscape(u.age ?? ''),
           csvEscape(ROLE_LABELS[u.role] || u.role || 'User'),
           csvEscape(u.created_by || ''),
           csvEscape(u.created_at || '')
@@ -738,6 +890,89 @@
       a.remove();
       URL.revokeObjectURL(url);
       showAdminStatus(`Exported ${cachedPortalUsers.length} portal account(s) to CSV.`);
+    });
+
+    userProfileForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      profileSaveStatus.classList.add('hidden');
+      const dName = profileDisplayName.value.trim();
+      const mob = profileMobile.value.trim();
+      const wEmail = profileWorkEmail.value.trim().toLowerCase();
+      const exp = profileWorkExp.value.trim();
+      const ageVal = profileAge.value.trim();
+
+      if (dName.length < 2) {
+        profileSaveStatus.textContent = 'Display Name must be at least 2 characters.';
+        profileSaveStatus.className = 'text-[11px] leading-relaxed text-rose-700';
+        return;
+      }
+      if (!(isValidMobile(mob) || isValidEmail(wEmail)) || (mob && !isValidMobile(mob)) || (wEmail && !isValidEmail(wEmail))) {
+        profileSaveStatus.textContent = 'Enter a valid 10-digit Mobile Number or Work Email.';
+        profileSaveStatus.className = 'text-[11px] leading-relaxed text-rose-700';
+        return;
+      }
+      if (!isValidExp(exp) || !isValidAge(ageVal)) {
+        profileSaveStatus.textContent = 'Enter valid Work Experience (0–70) and Age (18–100).';
+        profileSaveStatus.className = 'text-[11px] leading-relaxed text-rose-700';
+        return;
+      }
+
+      const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+      let session;
+      try { session = raw ? JSON.parse(raw) : null; } catch { session = null; }
+      if (!session?.access_token || !session?.email) {
+        profileSaveStatus.textContent = 'Session expired. Please sign in again.';
+        profileSaveStatus.className = 'text-[11px] leading-relaxed text-rose-700';
+        return;
+      }
+
+      saveProfileBtn.disabled = true;
+      saveProfileBtn.textContent = 'Saving...';
+      try {
+        const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/portal_users?on_conflict=email`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_CONFIG.anonKey,
+            'Authorization': `Bearer ${session.access_token}`,
+            'Prefer': 'resolution=merge-duplicates,return=representation'
+          },
+          body: JSON.stringify({
+            email: session.email.toLowerCase(),
+            full_name: dName,
+            mobile_number: mob ? `+91${mob}` : null,
+            work_email: wEmail || null,
+            work_experience_years: Number(exp),
+            age: Number(ageVal)
+          })
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.message || err.hint || 'Could not save profile.');
+        }
+        profileSaveStatus.textContent = 'Profile saved.';
+        profileSaveStatus.className = 'text-[11px] leading-relaxed text-emerald-700';
+        populateProfileForm({
+          full_name: dName,
+          mobile_number: mob ? `+91${mob}` : '',
+          work_email: wEmail,
+          work_experience_years: Number(exp),
+          age: Number(ageVal)
+        });
+        if (session.email.toLowerCase() === SUPER_ADMIN_EMAIL) {
+          await loadPortalUsers(session.access_token);
+        }
+      } catch (err) {
+        profileSaveStatus.textContent = err.message || 'Could not save profile.';
+        profileSaveStatus.className = 'text-[11px] leading-relaxed text-rose-700';
+      } finally {
+        saveProfileBtn.disabled = false;
+        saveProfileBtn.textContent = 'Save Profile';
+      }
+    });
+
+    profileMobile.addEventListener('input', () => {
+      profileMobile.value = profileMobile.value.replace(/\D/g, '').slice(0, 10);
     });
 
     createPortalUserForm.addEventListener('submit', async (e) => {
@@ -814,7 +1049,7 @@
       updateSubmitState();
     });
 
-    [fullNameInput, emailInput].forEach((el) => {
+    [fullNameInput, workEmailInput, workExpInput, ageInput, emailInput].forEach((el) => {
       el.addEventListener('input', updateSubmitState);
     });
 
