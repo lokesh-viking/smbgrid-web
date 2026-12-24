@@ -469,6 +469,112 @@
         `
       },
       {
+        id: 'workstation-recovery-startup',
+        category: 'apple',
+        categoryLabel: 'macOS & iOS App',
+        readTime: '2 min read',
+        title: 'Recovery Mode, Safe Startup & Disk Repair Checklist',
+        summary: 'Boot into the built-in recovery environment to verify storage volumes, repair permissions, and resolve startup hangs.',
+        keywords: 'recovery mode safe boot disk utility first aid startup repair',
+        body: `
+          <p>When an office workstation fails to boot or stalls at startup, run these recovery steps in order:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Safe Boot First:</strong> Start in Safe Mode to skip third-party login items and kernel extensions, isolating software conflicts.</li>
+            <li><strong>Disk Utility First Aid:</strong> Open the built-in recovery environment and run First Aid on the container and data volumes.</li>
+            <li><strong>Startup Disk Check:</strong> Confirm the primary internal volume is selected as the startup disk before rebooting.</li>
+            <li><strong>Non-Destructive Reinstall:</strong> If system files remain damaged, reinstall system software from Recovery without erasing user data.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'user-accounts-password-reset',
+        category: 'apple',
+        categoryLabel: 'macOS & iOS App',
+        readTime: '2 min read',
+        title: 'Standard vs. Admin Accounts & Lost Password Recovery',
+        summary: 'Separate daily standard accounts from IT admin privileges and safely reset forgotten login passwords without losing saved credentials.',
+        keywords: 'user accounts standard admin password reset keychain recovery key',
+        body: `
+          <p>Follow least-privilege account hygiene across every team workstation:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Separate Admin &amp; Daily Accounts:</strong> Assign employees a Standard account and reserve Administrator credentials for IT support.</li>
+            <li><strong>Password Reset Paths:</strong> Reset forgotten local passwords using the linked cloud account, FileVault Recovery Key, or Recovery Password Reset Assistant.</li>
+            <li><strong>Login Keychain Hygiene:</strong> If a password is force-reset without the old password, create a fresh login keychain so password prompts stop looping.</li>
+            <li><strong>Deleted User Archival:</strong> When offboarding staff, archive the home folder as a disk image before removing the account.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'storage-permissions-sharing',
+        category: 'apple',
+        categoryLabel: 'macOS & iOS App',
+        readTime: '2 min read',
+        title: 'APFS Storage Containers, File Permissions & Shared Folders',
+        summary: 'Understand shared storage containers, read/write permissions, and clean folder sharing across office teams.',
+        keywords: 'apfs storage permissions file sharing get info read write',
+        body: `
+          <p>Keep shared team files organized and protected from accidental overwrites:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Shared Container Volumes:</strong> Modern APFS containers share free space dynamically across volumes without fixed partition resizing.</li>
+            <li><strong>Check Read/Write Access:</strong> Use <strong>Get Info &rarr; Sharing &amp; Permissions</strong> to verify owner, group, and everyone access levels.</li>
+            <li><strong>Use Dedicated Shared Folders:</strong> Share project directories via the Shared folder or network file shares rather than personal Desktop/Documents folders.</li>
+            <li><strong>Preserve System Integrity:</strong> Never alter permissions on protected system directories—system integrity protection blocks unauthorized edits.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'time-machine-backup-restore',
+        category: 'apple',
+        categoryLabel: 'macOS & iOS App',
+        readTime: '2 min read',
+        title: 'Automated Local Backups & Point-in-Time File Restore',
+        summary: 'Set up encrypted automated backups to an external or network drive and restore deleted files or full workstations.',
+        keywords: 'time machine backup restore encrypted snapshot external drive',
+        body: `
+          <p>Protect office workstations against accidental deletion or drive failure with automated snapshots:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Encrypted Backup Drive:</strong> Dedicate an external SSD or NAS share formatted for automated backups and enable backup encryption.</li>
+            <li><strong>Exclude Temp Bloat:</strong> Exclude large virtual machine images and download caches to keep hourly snapshots fast.</li>
+            <li><strong>Single-File vs. Full Restore:</strong> Recover individual deleted documents from any snapshot date, or migrate an entire user profile onto a replacement machine.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'app-security-gatekeeper-troubleshoot',
+        category: 'apple',
+        categoryLabel: 'macOS & iOS App',
+        readTime: '2 min read',
+        title: 'App Verification, Gatekeeper & Unresponsive Process Fixes',
+        summary: 'Verify signed software before launch, isolate misbehaving background processes, and clear corrupt preference files.',
+        keywords: 'gatekeeper notarized app security activity monitor force quit plist',
+        body: `
+          <p>Keep workstations fast and free of unverified software:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Require Signed &amp; Notarized Apps:</strong> Keep Gatekeeper enabled to allow only App Store and identified-developer notarized packages.</li>
+            <li><strong>Inspect Resource Spikes:</strong> Open <strong>Activity Monitor</strong> to sort by CPU or Memory and quit runaway background processes.</li>
+            <li><strong>Test in a Clean Account:</strong> Reproduce app crashes in a clean Standard test account to tell system-wide bugs apart from corrupt user <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">.plist</code> preferences.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'cli-network-printer-triage',
+        category: 'apple',
+        categoryLabel: 'macOS & iOS App',
+        readTime: '3 min read',
+        title: 'Terminal Diagnostics, Firewall & Office Printer Troubleshooting',
+        summary: 'Use built-in command-line tools and printer queue resets to diagnose Wi-Fi drops, DNS issues, and stalled print jobs.',
+        keywords: 'terminal cli ping dig nslookup firewall printer reset airprint ipp',
+        body: `
+          <p>Resolve common office network and printer bottlenecks in minutes:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Verify Gateway &amp; DNS:</strong> Run <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">ping</code> to the local gateway and <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">dig</code> / <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">nslookup</code> to confirm DNS resolution.</li>
+            <li><strong>Renew DHCP Lease:</strong> Reconnect Wi-Fi or renew the DHCP lease if an IP conflict or stale DNS server occurs.</li>
+            <li><strong>Firewall &amp; Stealth Mode:</strong> Keep the built-in application firewall and Stealth Mode active on public or guest networks.</li>
+            <li><strong>Reset Stalled Print Queues:</strong> Clear paused jobs, verify AirPrint/IPP (<code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">_ipp._tcp</code>) reachability, or reset the printing system and re-add the printer.</li>
+          </ul>
+        `
+      },
+      {
         id: 'billing-sla',
         category: 'billing',
         categoryLabel: 'Billing & Support',
