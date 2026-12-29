@@ -28,6 +28,17 @@
       }
     }
   </script>
+  <style>
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {
+      -webkit-text-fill-color: #0F172A !important;
+      -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+      box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+  </style>
 </head>
 <body class="min-h-screen bg-white text-slate-900 antialiased selection:bg-brand-blue selection:text-white">
   <main id="portalMain" class="min-h-screen grid lg:grid-cols-2">
@@ -145,7 +156,7 @@
             <div id="registerFields" class="hidden space-y-3.5">
               <div>
                 <label for="fullNameInput" class="block text-xs font-medium text-slate-700 mb-1.5">Display Name</label>
-                <input id="fullNameInput" type="text" placeholder="e.g. Rajesh Sharma" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
+                <input id="fullNameInput" name="name" type="text" autocomplete="name" placeholder="e.g. Rajesh Sharma" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -153,23 +164,23 @@
                   <label for="mobileInput" class="block text-xs font-medium text-slate-700 mb-1.5">Mobile Number</label>
                   <div class="flex">
                     <span class="inline-flex items-center px-2.5 rounded-l-lg border border-r-0 border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">+91</span>
-                    <input id="mobileInput" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" class="w-full px-3 py-2.5 rounded-r-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
+                    <input id="mobileInput" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="10-digit mobile" class="w-full px-3 py-2.5 rounded-r-lg border border-slate-200 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
                   </div>
                 </div>
                 <div>
                   <label for="workEmailInput" class="block text-xs font-medium text-slate-700 mb-1.5">Work Email <span class="text-slate-400 font-normal">(or Mobile)</span></label>
-                  <input id="workEmailInput" type="email" placeholder="name@company.in" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
+                  <input id="workEmailInput" name="work_email" type="email" autocomplete="email" placeholder="name@company.in" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
                 </div>
               </div>
 
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label for="workExpInput" class="block text-xs font-medium text-slate-700 mb-1.5">Work Experience (Yrs)</label>
-                  <input id="workExpInput" type="number" min="0" max="70" placeholder="e.g. 5" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
+                  <input id="workExpInput" name="work_experience" type="number" min="0" max="70" autocomplete="off" placeholder="e.g. 5" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
                 </div>
                 <div>
                   <label for="ageInput" class="block text-xs font-medium text-slate-700 mb-1.5">Age</label>
-                  <input id="ageInput" type="number" min="18" max="100" placeholder="e.g. 30" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
+                  <input id="ageInput" name="age" type="number" min="18" max="100" autocomplete="off" placeholder="e.g. 30" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
                 </div>
               </div>
             </div>
@@ -177,7 +188,7 @@
             <!-- Email ID Field -->
             <div>
               <label for="emailInput" class="block text-xs font-medium text-slate-700 mb-1.5">Email ID</label>
-              <input id="emailInput" type="email" required autocomplete="email" placeholder="you@company.in" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
+              <input id="emailInput" name="email" type="email" required autocomplete="email" placeholder="you@company.in" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none disabled:bg-slate-50" />
             </div>
 
             <!-- Step 2: Email OTP (Revealed cleanly after Send OTP) -->
@@ -186,7 +197,7 @@
                 <label for="emailOtpInput" class="block text-xs font-medium text-slate-700">Email OTP Code</label>
                 <button id="changeDetailsBtn" type="button" class="text-xs font-medium text-brand-blue hover:text-brand-navy">Change email</button>
               </div>
-              <input id="emailOtpInput" type="text" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="Enter OTP code" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm tracking-[0.25em] font-mono text-slate-900 placeholder:tracking-normal placeholder:font-sans placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+              <input id="emailOtpInput" name="one-time-code" type="text" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="Enter OTP code" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-base sm:text-sm tracking-[0.25em] font-mono text-slate-900 placeholder:tracking-normal placeholder:font-sans placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
               <div class="flex justify-end">
                 <button id="resendOtpBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-brand-navy">Resend OTP</button>
               </div>
@@ -247,14 +258,14 @@
                 <div class="flex gap-2">
                   <div class="flex flex-1">
                     <span class="inline-flex items-center px-2.5 rounded-l-lg border border-r-0 border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">+91</span>
-                    <input id="waVerifyPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit WhatsApp number" class="w-full px-3 py-2 rounded-r-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+                    <input id="waVerifyPhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="10-digit WhatsApp number" class="w-full px-3 py-2 rounded-r-lg border border-slate-200 bg-white text-base sm:text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
                   </div>
                   <button id="sendWaOtpBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shrink-0">
                     Send WhatsApp OTP
                   </button>
                 </div>
                 <div id="waOtpCodeRow" class="hidden flex gap-2">
-                  <input id="waVerifyOtpInput" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit WhatsApp OTP" class="flex-1 px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs font-mono tracking-[0.2em] text-slate-900 placeholder:tracking-normal placeholder:font-sans focus:border-brand-blue focus:outline-none" />
+                  <input id="waVerifyOtpInput" name="one-time-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit WhatsApp OTP" class="flex-1 px-3 py-2 rounded-lg border border-slate-200 bg-white text-base sm:text-xs font-mono tracking-[0.2em] text-slate-900 placeholder:tracking-normal placeholder:font-sans focus:border-brand-blue focus:outline-none" />
                   <button id="verifyWaOtpBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-brand-navy text-white hover:bg-brand-blue transition-colors shrink-0">
                     Verify WhatsApp
                   </button>
@@ -272,16 +283,16 @@
               <form id="userProfileForm" class="space-y-2.5 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
                 <div>
                   <label for="profileDisplayName" class="block text-[11px] font-medium text-slate-600 mb-1">Display Name</label>
-                  <input id="profileDisplayName" type="text" required placeholder="Your display name" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+                  <input id="profileDisplayName" name="name" type="text" required autocomplete="name" placeholder="Your display name" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-base sm:text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
                     <label for="profileMobile" class="block text-[11px] font-medium text-slate-600 mb-1">Mobile Number</label>
-                    <input id="profileMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+                    <input id="profileMobile" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="10-digit mobile" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-base sm:text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
                   </div>
                   <div>
                     <label for="profileWorkEmail" class="block text-[11px] font-medium text-slate-600 mb-1">Work Email <span class="text-slate-400">(or Mobile)</span></label>
-                    <input id="profileWorkEmail" type="email" placeholder="name@company.in" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
+                    <input id="profileWorkEmail" name="work_email" type="email" autocomplete="email" placeholder="name@company.in" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-base sm:text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
                   </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
@@ -1014,8 +1025,18 @@
       waVerifyStatus.classList.remove('hidden');
     }
 
+    function normalizeIndianMobileInput(raw) {
+      let digits = String(raw || '').replace(/\D/g, '');
+      if (digits.length > 10 && digits.startsWith('91')) {
+        digits = digits.slice(2);
+      } else if (digits.length === 11 && digits.startsWith('0')) {
+        digits = digits.slice(1);
+      }
+      return digits.slice(0, 10);
+    }
+
     waVerifyPhone.addEventListener('input', () => {
-      waVerifyPhone.value = waVerifyPhone.value.replace(/\D/g, '').slice(0, 10);
+      waVerifyPhone.value = normalizeIndianMobileInput(waVerifyPhone.value);
     });
 
     waVerifyOtpInput.addEventListener('input', () => {
@@ -1183,7 +1204,7 @@
     });
 
     profileMobile.addEventListener('input', () => {
-      profileMobile.value = profileMobile.value.replace(/\D/g, '').slice(0, 10);
+      profileMobile.value = normalizeIndianMobileInput(profileMobile.value);
     });
 
     function editPortalUser(email) {
@@ -1202,7 +1223,7 @@
     }
 
     newUserMobile.addEventListener('input', () => {
-      newUserMobile.value = newUserMobile.value.replace(/\D/g, '').slice(0, 10);
+      newUserMobile.value = normalizeIndianMobileInput(newUserMobile.value);
     });
 
     createPortalUserForm.addEventListener('submit', async (e) => {
@@ -1299,18 +1320,20 @@
     resendOtpBtn.addEventListener('click', requestEmailOtp);
     signOutBtn.addEventListener('click', signOut);
 
-    mobileInput.addEventListener('input', () => {
-      mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 10);
-      updateSubmitState();
-    });
+    ['input', 'change'].forEach((evt) => {
+      mobileInput.addEventListener(evt, () => {
+        mobileInput.value = normalizeIndianMobileInput(mobileInput.value);
+        updateSubmitState();
+      });
 
-    emailOtpInput.addEventListener('input', () => {
-      emailOtpInput.value = emailOtpInput.value.replace(/\D/g, '').slice(0, 8);
-      updateSubmitState();
-    });
+      emailOtpInput.addEventListener(evt, () => {
+        emailOtpInput.value = emailOtpInput.value.replace(/\D/g, '').slice(0, 8);
+        updateSubmitState();
+      });
 
-    [fullNameInput, workEmailInput, workExpInput, ageInput, emailInput].forEach((el) => {
-      el.addEventListener('input', updateSubmitState);
+      [fullNameInput, workEmailInput, workExpInput, ageInput, emailInput].forEach((el) => {
+        el.addEventListener(evt, updateSubmitState);
+      });
     });
 
     portalForm.addEventListener('submit', async (e) => {

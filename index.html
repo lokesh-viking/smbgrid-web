@@ -48,6 +48,15 @@
       transform: translateY(-2px);
       box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.09);
     }
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {
+      -webkit-text-fill-color: #0F172A !important;
+      -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+      box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
   </style>
 </head>
 <body class="bg-brand-surface text-slate-900 antialiased overflow-x-hidden selection:bg-brand-blue selection:text-white">
@@ -792,22 +801,22 @@
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Your Name *</label>
-            <input type="text" name="name" required placeholder="e.g. Rajesh Sharma" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-blue focus:outline-none text-sm" />
+            <input type="text" name="name" autocomplete="name" required placeholder="e.g. Rajesh Sharma" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 bg-white focus:border-brand-blue focus:outline-none text-base sm:text-sm" />
           </div>
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">WhatsApp / Phone *</label>
-            <input type="tel" name="phone" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-blue focus:outline-none text-sm" />
+            <input type="tel" name="phone" autocomplete="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 bg-white focus:border-brand-blue focus:outline-none text-base sm:text-sm" />
           </div>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Work Email *</label>
-            <input type="email" name="email" required placeholder="rajesh@yourcompany.in" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-blue focus:outline-none text-sm" />
+            <input type="email" name="email" autocomplete="email" required placeholder="rajesh@yourcompany.in" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 bg-white focus:border-brand-blue focus:outline-none text-base sm:text-sm" />
           </div>
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Company Domain (Optional)</label>
-            <input type="text" name="domain" placeholder="yourcompany.in" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-blue focus:outline-none text-sm" />
+            <input type="text" name="domain" autocomplete="url" placeholder="yourcompany.in" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 bg-white focus:border-brand-blue focus:outline-none text-base sm:text-sm" />
           </div>
         </div>
 
