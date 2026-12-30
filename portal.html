@@ -203,7 +203,7 @@
               </div>
             </div>
 
-            <button id="submitBtn" type="submit" disabled class="w-full py-2.5 rounded-lg text-sm font-semibold bg-slate-200 text-slate-400 cursor-not-allowed transition-colors">
+            <button id="submitBtn" type="submit" disabled class="w-full py-2.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed transition-colors">
               Send OTP
             </button>
           </form>
@@ -211,38 +211,36 @@
           <!-- Feedback Banner -->
           <div id="statusBanner" class="hidden mt-4 rounded-xl p-3 text-xs leading-relaxed"></div>
 
-          <!-- Simple Welcome Panel (Shown after successful Email OTP verification) -->
-          <div id="welcomePanel" class="hidden text-center py-4 space-y-4">
-            <div class="mx-auto w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="text-lg font-bold text-slate-900">Welcome to SmbGrid!</h3>
-              <p id="welcomeEmailText" class="mt-1 text-xs text-slate-600"></p>
-              <div id="welcomeRoleWrap" class="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs">
-                <span class="text-slate-500">User Type:</span>
-                <span id="welcomeRoleBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-navy/10 text-brand-navy">User</span>
-                <span id="whatsappVerifyBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">WhatsApp Pending</span>
+          <!-- Post-Login Workspace Panel -->
+          <div id="welcomePanel" class="hidden py-2 space-y-5 text-left">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-slate-200/80">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 shrink-0 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900">Welcome to SmbGrid!</h3>
+                  <p id="welcomeEmailText" class="text-xs text-slate-600"></p>
+                  <div id="welcomeRoleWrap" class="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
+                    <span class="text-slate-500">User Type:</span>
+                    <span id="welcomeRoleBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-navy/10 text-brand-navy">User</span>
+                    <span id="whatsappVerifyBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">WhatsApp Pending</span>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="rounded-xl bg-brand-surface border border-slate-200/80 p-4 text-left text-xs text-slate-600 space-y-1.5">
-              <div class="font-semibold text-brand-navy">Your portal access is active:</div>
-              <p>&bull; Domain, DNS &amp; Cloudflare SSL management</p>
-              <p>&bull; Business Email (Zoho / Google / Microsoft 365)</p>
-              <p>&bull; Pure macOS &amp; iOS Remote IT Support</p>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-              <a id="openKbBtn" href="./support/" class="flex-1 py-2.5 px-4 rounded-lg text-xs font-semibold bg-brand-navy text-white hover:bg-brand-blue transition-colors">
-                Open SmbGrid KB &rarr;
-              </a>
-              <a href="./index.html#audit-form" class="py-2.5 px-4 rounded-lg text-xs font-semibold border border-slate-200 text-brand-navy hover:bg-slate-50 transition-colors">
-                Request IT Support
-              </a>
-              <button id="signOutBtn" type="button" class="py-2.5 px-4 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
-                Sign Out
-              </button>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <a id="openKbBtn" href="./support/" class="py-2 px-4 rounded-lg text-xs font-semibold bg-brand-navy text-white hover:bg-brand-blue transition-colors shadow-sm">
+                  Open SmbGrid KB &rarr;
+                </a>
+                <a href="./index.html#audit-form" class="py-2 px-3.5 rounded-lg text-xs font-semibold border border-slate-200 text-brand-navy bg-white hover:bg-slate-50 transition-colors">
+                  Request IT Support
+                </a>
+                <button id="signOutBtn" type="button" class="py-2 px-3.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 bg-white hover:bg-slate-50 transition-colors">
+                  Sign Out
+                </button>
+              </div>
             </div>
 
             <!-- Mandatory WhatsApp OTP Verification Panel -->
@@ -332,7 +330,7 @@
                   </div>
                   <input id="newUserWorkExp" type="number" min="0" max="70" placeholder="Exp (yrs)" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
                   <input id="newUserAge" type="number" min="18" max="100" placeholder="Age (18+)" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none" />
-                  <select id="newUserRole" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-800 focus:border-brand-blue focus:outline-none">
+                  <select id="newUserRole" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-base sm:text-xs font-medium text-slate-800 focus:border-brand-blue focus:outline-none">
                     <option value="user">User</option>
                     <option value="admin">Admin</option>
                   </select>
@@ -741,7 +739,7 @@
       submitBtn.disabled = !valid;
       submitBtn.className = valid
         ? 'w-full py-2.5 rounded-lg text-sm font-semibold bg-brand-navy text-white hover:bg-brand-blue cursor-pointer transition-colors shadow-sm'
-        : 'w-full py-2.5 rounded-lg text-sm font-semibold bg-slate-200 text-slate-400 cursor-not-allowed transition-colors';
+        : 'w-full py-2.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed transition-colors';
     }
 
     function renderMode() {
