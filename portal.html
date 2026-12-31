@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmbGrid Hub | Login &amp; Register</title>
   <meta name="description" content="Simple Email OTP login and registration for your SmbGrid Client Portal." />
-  <meta name="theme-color" content="#163A5F" />
+  <meta name="theme-color" content="#012140" />
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -17,9 +17,13 @@
           },
           colors: {
             brand: {
-              navy: '#163A5F',
-              blue: '#1E4976',
-              mint: '#34D399',
+              navy: '#012140',
+              blue: '#012161',
+              indigo: '#012161',
+              gold: '#D4AF37',
+              amber: '#F59E0B',
+              mint: '#047857',
+              teal: '#0F766E',
               slate: '#64748B',
               surface: '#F5F7FA'
             }
@@ -29,6 +33,14 @@
     }
   </script>
   <style>
+    :root {
+      --color-primary-dark: #012140;   /* Deep Midnight Blue */
+      --color-primary-indigo: #012161; /* Rich Indigo */
+      --color-accent-gold: #D4AF37;    /* Luxury Gold */
+      --color-accent-amber: #F59E0B;   /* Warm Amber (CTA) */
+      --color-tech-emerald: #047857;   /* Emerald Green */
+      --color-tech-teal: #0F766E;      /* Deep Teal */
+    }
     input:-webkit-autofill,
     input:-webkit-autofill:hover,
     input:-webkit-autofill:focus,
@@ -470,7 +482,7 @@
     function showStatus(message, isError = false) {
       statusBanner.textContent = message;
       statusBanner.className = isError
-        ? 'mt-4 rounded-xl p-3 text-xs leading-relaxed bg-red-50 text-red-700 border border-red-200'
+        ? 'mt-4 rounded-xl p-3 text-xs leading-relaxed bg-amber-50 text-amber-800 border border-amber-200'
         : 'mt-4 rounded-xl p-3 text-xs leading-relaxed bg-emerald-50 text-emerald-800 border border-emerald-200';
       statusBanner.classList.remove('hidden');
     }
@@ -551,7 +563,7 @@
     function showAdminStatus(message, isError = false) {
       adminActionStatus.textContent = message;
       adminActionStatus.className = isError
-        ? 'text-[11px] leading-relaxed text-rose-700'
+        ? 'text-[11px] leading-relaxed text-amber-700'
         : 'text-[11px] leading-relaxed text-emerald-700';
       adminActionStatus.classList.remove('hidden');
     }
@@ -567,7 +579,7 @@
           }
         });
         if (!res.ok) {
-          portalUsersList.innerHTML = '<div class="text-[11px] text-rose-600">Could not load portal accounts.</div>';
+          portalUsersList.innerHTML = '<div class="text-[11px] text-amber-700">Could not load portal accounts.</div>';
           return;
         }
         const rows = await res.json().catch(() => []);
@@ -620,7 +632,7 @@
                     <td class="px-3 py-2 text-slate-500 whitespace-nowrap">${escapeHtml(dateStr)}</td>
                     <td class="px-3 py-2 whitespace-nowrap text-right space-x-2">
                       <button type="button" onclick="editPortalUser('${escapeHtml(u.email)}')" class="text-[11px] font-medium text-brand-blue hover:underline">Edit</button>
-                      ${canDelete ? `<button type="button" onclick="deletePortalUser('${escapeHtml(u.id)}')" class="text-[11px] font-medium text-rose-600 hover:underline">Remove</button>` : ''}
+                      ${canDelete ? `<button type="button" onclick="deletePortalUser('${escapeHtml(u.id)}')" class="text-[11px] font-medium text-amber-700 hover:underline">Remove</button>` : ''}
                     </td>
                   </tr>
                 `;
@@ -629,7 +641,7 @@
           </table>
         `;
       } catch {
-        portalUsersList.innerHTML = '<div class="text-[11px] text-rose-600">Could not load portal accounts.</div>';
+        portalUsersList.innerHTML = '<div class="text-[11px] text-amber-700">Could not load portal accounts.</div>';
       }
     }
 
@@ -1018,7 +1030,7 @@
     function showWaStatus(msg, isError = false) {
       waVerifyStatus.textContent = msg;
       waVerifyStatus.className = isError
-        ? 'text-[11px] leading-relaxed text-rose-700'
+        ? 'text-[11px] leading-relaxed text-amber-700'
         : 'text-[11px] leading-relaxed text-emerald-700';
       waVerifyStatus.classList.remove('hidden');
     }
@@ -1133,17 +1145,17 @@
 
       if (dName.length < 2) {
         profileSaveStatus.textContent = 'Display Name must be at least 2 characters.';
-        profileSaveStatus.className = 'text-[11px] leading-relaxed text-rose-700';
+        profileSaveStatus.className = 'text-[11px] leading-relaxed text-amber-700';
         return;
       }
       if (!(isValidMobile(mob) || isValidEmail(wEmail)) || (mob && !isValidMobile(mob)) || (wEmail && !isValidEmail(wEmail))) {
         profileSaveStatus.textContent = 'Enter a valid 10-digit Mobile Number or Work Email.';
-        profileSaveStatus.className = 'text-[11px] leading-relaxed text-rose-700';
+        profileSaveStatus.className = 'text-[11px] leading-relaxed text-amber-700';
         return;
       }
       if (!isValidExp(exp) || !isValidAge(ageVal)) {
         profileSaveStatus.textContent = 'Enter valid Work Experience (0–70) and Age (18–100).';
-        profileSaveStatus.className = 'text-[11px] leading-relaxed text-rose-700';
+        profileSaveStatus.className = 'text-[11px] leading-relaxed text-amber-700';
         return;
       }
 
@@ -1152,7 +1164,7 @@
       try { session = raw ? JSON.parse(raw) : null; } catch { session = null; }
       if (!session?.access_token || !session?.email) {
         profileSaveStatus.textContent = 'Session expired. Please sign in again.';
-        profileSaveStatus.className = 'text-[11px] leading-relaxed text-rose-700';
+        profileSaveStatus.className = 'text-[11px] leading-relaxed text-amber-700';
         return;
       }
 
@@ -1194,7 +1206,7 @@
         }
       } catch (err) {
         profileSaveStatus.textContent = err.message || 'Could not save profile.';
-        profileSaveStatus.className = 'text-[11px] leading-relaxed text-rose-700';
+        profileSaveStatus.className = 'text-[11px] leading-relaxed text-amber-700';
       } finally {
         saveProfileBtn.disabled = false;
         saveProfileBtn.textContent = 'Save Profile';

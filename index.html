@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmbGrid | IT Infrastructure Solutions for Indian SMBs</title>
   <meta name="description" content="Your website, business email, and office network—unified, secure, and always on. Remote-first IT infrastructure and managed support for Indian SMBs." />
-  <meta name="theme-color" content="#0F172A" />
+  <meta name="theme-color" content="#012140" />
 
   <!-- Inline SVG Favicon matching Connective Grid Logo -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23F8FAFC' stroke='%23CBD5E1' stroke-width='3'/%3E%3Cline x1='18' y1='18' x2='46' y2='18' stroke='%23CBD5E1' stroke-width='2.5'/%3E%3Cline x1='18' y1='32' x2='46' y2='32' stroke='%23CBD5E1' stroke-width='2.5'/%3E%3Cline x1='18' y1='46' x2='46' y2='46' stroke='%23CBD5E1' stroke-width='2.5'/%3E%3Cline x1='18' y1='18' x2='18' y2='46' stroke='%23CBD5E1' stroke-width='2.5'/%3E%3Cline x1='32' y1='18' x2='32' y2='46' stroke='%23CBD5E1' stroke-width='2.5'/%3E%3Cline x1='46' y1='18' x2='46' y2='46' stroke='%23CBD5E1' stroke-width='2.5'/%3E%3Ccircle cx='18' cy='18' r='4.5' fill='%231E4976'/%3E%3Ccircle cx='32' cy='18' r='4.5' fill='%231E4976'/%3E%3Ccircle cx='46' cy='18' r='4.5' fill='%231E4976'/%3E%3Ccircle cx='18' cy='32' r='4.5' fill='%231E4976'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%2334D399'/%3E%3Ccircle cx='46' cy='32' r='4.5' fill='%231E4976'/%3E%3Ccircle cx='18' cy='46' r='4.5' fill='%231E4976'/%3E%3Ccircle cx='32' cy='46' r='4.5' fill='%231E4976'/%3E%3Ccircle cx='46' cy='46' r='4.5' fill='%231E4976'/%3E%3C/svg%3E" />
@@ -21,9 +21,13 @@
           },
           colors: {
             brand: {
-              navy: '#163A5F',
-              blue: '#1E4976',
-              mint: '#34D399',
+              navy: '#012140',
+              blue: '#012161',
+              indigo: '#012161',
+              gold: '#D4AF37',
+              amber: '#F59E0B',
+              mint: '#047857',
+              teal: '#0F766E',
               slate: '#64748B',
               surface: '#F5F7FA'
             }
@@ -33,6 +37,14 @@
     }
   </script>
   <style>
+    :root {
+      --color-primary-dark: #012140;   /* Deep Midnight Blue */
+      --color-primary-indigo: #012161; /* Rich Indigo */
+      --color-accent-gold: #D4AF37;    /* Luxury Gold */
+      --color-accent-amber: #F59E0B;   /* Warm Amber (CTA) */
+      --color-tech-emerald: #047857;   /* Emerald Green */
+      --color-tech-teal: #0F766E;      /* Deep Teal */
+    }
     .glass-nav {
       background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(16px);
@@ -188,7 +200,7 @@
 
       <!-- Primary Action Buttons -->
       <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-        <a href="#audit-form" class="w-full sm:w-auto px-7 py-3.5 rounded-full text-base font-semibold bg-brand-navy text-white hover:bg-brand-blue transition-all shadow-md shadow-brand-navy/15">
+        <a href="#audit-form" class="w-full sm:w-auto px-7 py-3.5 rounded-full text-base font-semibold bg-brand-amber text-brand-navy hover:bg-amber-400 transition-all shadow-md shadow-amber-500/20">
           Get a Free Domain &amp; Email Audit
         </a>
         <a href="https://wa.me/919493515800?text=Hi%20SmbGrid%2C%20I%20want%20a%20quote%20for%20Website%2C%20Email%20%26%20Office%20Network%20setup." target="_blank" rel="noopener" class="w-full sm:w-auto px-7 py-3.5 rounded-full text-base font-semibold bg-white text-slate-800 border border-slate-300 hover:border-slate-400 transition-all">
@@ -284,7 +296,7 @@
       </div>
 
       <!-- iOS Remote IT Stack Card -->
-      <div class="rounded-2xl p-6 sm:p-7 bg-slate-900 text-white shadow-lg flex flex-col justify-between">
+      <div class="rounded-2xl p-6 sm:p-7 bg-brand-navy text-white shadow-lg flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-400/20 text-blue-300">iOS Stack</span>
@@ -353,7 +365,7 @@
           </div>
 
           <div class="bg-white rounded-2xl p-5 border border-slate-200">
-            <div class="text-xs font-semibold uppercase tracking-wider text-rose-700">Gmail for Business</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-700">Gmail for Business</div>
             <div class="text-sm font-semibold text-slate-700 mt-0.5">Google Workspace Starter</div>
             <div id="googleTotal" class="mt-2 text-2xl font-bold text-slate-900">&#8377;38,232<span class="text-xs font-normal text-slate-500">/yr</span></div>
             <p id="googleSubtext" class="mt-1 text-xs text-slate-500">&#8377;270/user/mo + 18% GST &bull; Gmail + 30 GB Drive + Meet</p>
@@ -473,7 +485,7 @@
 
       <!-- Package 2 -->
       <div class="apple-card rounded-3xl p-7 border-2 border-brand-navy flex flex-col justify-between relative">
-        <span class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-brand-navy text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Most Popular</span>
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-brand-gold text-brand-navy text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">Most Popular</span>
         <div>
           <h3 class="text-lg font-bold text-slate-900">Growth Email &amp; Remote IT</h3>
           <p class="text-xs text-slate-500 mt-1">For 5–50 seat offices needing zero downtime</p>
